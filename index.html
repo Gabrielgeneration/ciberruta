@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CiberRuta Pro — 6 Meses a Ciberseguridad</title>
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CiberRuta Pro" />
+  <meta name="description" content="Plan interactivo de 6 meses de ciberseguridad: MV, redes, Linux, Kali, SOC y prácticas profesionales." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      overscroll-behavior-y: contain;
+    }
+    .app-shell {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--background);
+      position: relative;
+    }
+    @media (min-width: 500px) {
+      .app-shell {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .slide-up { animation: slideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .pop { animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes popIn { 0% { transform: scale(0.94); } 60% { transform: scale(1.03); } 100% { transform: scale(1); } }
+    .shake { animation: shakeX 0.3s ease; }
+    @keyframes shakeX { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+    .flip-perspective { perspective: 1200px; }
+    .flip-inner {
+      position: relative; width: 100%; min-height: 255px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    .ios-header {
+      background: color-mix(in srgb, var(--background) 88%, transparent);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .ios-tabbar {
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    .soft-pill-primary { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); }
+    .soft-pill-success { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+    .soft-pill-warning { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
+    .soft-pill-error { background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); }
+    .soft-pill-muted { background: color-mix(in srgb, var(--muted-foreground) 12%, transparent); color: var(--muted-foreground); }
+    .code-surface { background: var(--content); border: 1px solid var(--border); color: var(--code-foreground, var(--foreground)); }
+    .term-surface { background: var(--content); border: 1px solid var(--border); }
+    .ring-track { stroke: color-mix(in srgb, var(--muted-foreground) 20%, transparent); }
+    .ring-fill { stroke: var(--primary); transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    button:active { transform: scale(0.98); }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="app-shell">
+    <header id="app-header" class="ios-header sticky top-0 z-30 px-4 pb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <h1 id="header-title" class="text-[17px] font-semibold tracking-tight truncate">CiberRuta Pro</h1>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="soft-pill-warning px-2 py-1 rounded-full text-xs font-semibold tabular-nums flex items-center gap-1" title="Racha diaria">
+          <span>🔥</span><span id="streak-val">1</span>
+        </span>
+        <span class="soft-pill-primary px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums">
+          <span id="xp-val">0</span> XP
+        </span>
+      </div>
+    </header>
+
+    <main id="app-main" class="flex-1 px-4 pt-3.5 pb-24 space-y-3.5 overflow-x-hidden"></main>
+
+    <!-- Full-Screen Lesson Overlay -->
+    <div id="lesson-modal" class="hidden fixed inset-0 z-50 flex justify-center bg-[var(--background)]">
+      <div class="w-full max-w-[440px] flex flex-col h-full bg-[var(--background)] border-x border-[var(--border)]">
+        <div class="ios-header px-4 pb-2.5 flex items-center justify-between gap-2 shrink-0">
+          <button id="lesson-close-btn" class="flex items-center gap-1 text-sm font-medium text-[var(--primary)] py-1 pr-2 -ml-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            Ruta
+          </button>
+          <span id="lesson-header-tier" class="text-xs font-semibold text-[var(--muted-foreground)] truncate"></span>
+          <span id="lesson-header-xp" class="soft-pill-primary px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums"></span>
+        </div>
+        <div id="lesson-body" class="flex-1 overflow-y-auto px-4 py-4 space-y-4"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] max-w-[380px] w-[calc(100%-32px)] px-4 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-lg flex items-center justify-center text-xs font-semibold text-center text-[var(--foreground)]"></div>
+
+    <nav class="ios-tabbar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] z-30 grid grid-cols-5 pt-2 px-1" aria-label="Navegación principal">
+      <button data-tab="roadmap" class="tab-btn flex flex-col items-center gap-1 py-1 text-xs font-medium text-[var(--primary)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+        <span>Ruta</span>
+      </button>
+      <button data-tab="labs" class="tab-btn flex flex-col items-center gap-1 py-1 text-xs font-medium text-[var(--muted-foreground)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        <span>Labs</span>
+      </button>
+      <button data-tab="tools" class="tab-btn flex flex-col items-center gap-1 py-1 text-xs font-medium text-[var(--muted-foreground)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span>Tools</span>
+      </button>
+      <button data-tab="cards" class="tab-btn flex flex-col items-center gap-1 py-1 text-xs font-medium text-[var(--muted-foreground)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/></svg>
+        <span>Repaso</span>
+      </button>
+      <button data-tab="profile" class="tab-btn flex flex-col items-center gap-1 py-1 text-xs font-medium text-[var(--muted-foreground)]">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Plan</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 6-MONTH PHASES & 24 DETAILED MODULES (72 QUIZ QUESTIONS)
+    // =========================================================================
+    const PHASES = [
+      { id: 'all', short: 'Todos', label: 'Todo el plan (6 meses)', tone: 'soft-pill-primary' },
+      { id: 'm1', short: 'Mes 1·MV', label: 'Mes 1 · Fundamentos y MV', tone: 'soft-pill-success' },
+      { id: 'm2', short: 'Mes 2·Redes', label: 'Mes 2 · Redes a Fondo', tone: 'soft-pill-primary' },
+      { id: 'm3', short: 'Mes 3·Linux', label: 'Mes 3 · Linux y Hardening', tone: 'soft-pill-primary' },
+      { id: 'm4', short: 'Mes 4·Kali', label: 'Mes 4 · Kali y Pentesting', tone: 'soft-pill-warning' },
+      { id: 'm5', short: 'Mes 5·SOC', label: 'Mes 5 · Blue Team y AD', tone: 'soft-pill-warning' },
+      { id: 'm6', short: 'Mes 6·Pro', label: 'Mes 6 · Cloud y Prácticas', tone: 'soft-pill-error' }
+    ];
+
+    const PHASE_MAP = Object.fromEntries(PHASES.map(p => [p.id, p]));
+
+    const MODULES = [
+      // ==================== MES 1: FUNDAMENTOS Y MV ====================
+      {
+        id: 'mod01', phase: 'm1', num: '01', title: 'Tríada CIA, AAA y Ética',
+        subtitle: 'Roles Blue/Red/Purple, riesgos y reglas legales',
+        duration: '6 min', xp: 50,
+        concept: 'La ciberseguridad protege Confidencialidad (solo accede quien debe), Integridad (sin alteración indebida) y Disponibilidad (siempre operativo). Además, en prácticas profesionales la regla #1 es la legalidad: solo pruebas sistemas con autorización escrita (Scope).',
+        analogy: 'Si tu app bancaria filtra saldos cae Confidencialidad; si modifican el monto cae Integridad; si se cae en quincena cae Disponibilidad.',
+        sections: [
+          { h: 'Modelo AAA en el trabajo diario', body: 'Autenticación (quién eres: contraseña + MFA/Passkey), Autorización (qué tienes permiso de hacer según tu rol RBAC) y Auditoría/Accounting (logs para rastrear cada acción).' },
+          { h: 'Equipos en una empresa', body: 'Blue Team defiende y monitorea (SOC, SIEM, DFIR). Red Team simula ataques autorizados (pentest). Purple Team une ambos para afinar detecciones. GRC gestiona políticas, riesgos y normativas (ISO 27001, NIST).' }
+        ],
+        mistake: 'Escanear o probar vulnerabilidades en sitios reales sin permiso escrito (“solo para practicar”) es ilegal. Practica siempre en tus propias Máquinas Virtuales o plataformas autorizadas.',
+        codeLabel: 'Estructura mínima de riesgo y autorización',
+        code: 'Riesgo = Probabilidad × Impacto × Exposición\n\nReglas de Engagement (RoE):\n1. Scope exacto (IPs / dominios autorizados)\n2. Fechas y horarios permitidos\n3. Contacto de emergencia\n4. Prohibición de DoS o robo de datos reales',
+        quiz: [
+          { q: 'Un ransomware cifra los servidores de un hospital y detiene operaciones. ¿Qué pilar afecta principalmente?', opts: ['Disponibilidad', 'No repudio', 'Codificación', 'Redundancia'], ans: 0, exp: 'Impide el acceso a los sistemas críticos. Si además robaron datos antes de cifrar (doble extorsión), también afecta Confidencialidad.' },
+          { q: 'Tu cuenta inicia sesión bien con MFA, pero el panel te muestra "403 Forbidden" al abrir Configuración Global. ¿Qué actuó?', opts: ['Autenticación', 'Autorización', 'Cifrado', 'Firewall físico'], ans: 1, exp: 'Ya te autenticaste, pero la Autorización verificó tu rol y bloqueó una acción fuera de tus permisos.' },
+          { q: '¿Qué equipo se encarga de conectar hallazgos ofensivos con reglas de detección defensivas?', opts: ['Purple Team', 'Help Desk', 'Marketing', 'Backup Team'], ans: 0, exp: 'Purple Team colabora entre Red y Blue para mejorar la capacidad real de detección y respuesta.' }
+        ]
+      },
+      {
+        id: 'mod02', phase: 'm1', num: '02', title: 'Máquinas Virtuales (MV) y Homelab',
+        subtitle: 'VirtualBox, VMware, UTM, redes NAT/Bridged y Snapshots',
+        duration: '8 min', xp: 70,
+        concept: 'Una Máquina Virtual (MV) emula un ordenador completo dentro de tu equipo usando un hipervisor. Es tu laboratorio seguro: puedes romper configuraciones, instalar Kali Linux, levantar víctimas como Metasploitable o analizar malware sin dañar tu sistema real.',
+        analogy: 'Una MV es como un apartamento sellado dentro de tu edificio: si se quema la cocina del lab (malware o error), restauras el Snapshot en 5 segundos y tu PC principal sigue intacto.',
+        sections: [
+          { h: '¿Qué hipervisor elegir?', body: 'Windows/Intel: VirtualBox (gratis) o VMware Workstation Pro (gratis para uso personal). Mac Apple Silicon (M1–M4): UTM (gratis) o VMware Fusion usando imágenes ARM64. Hipervisores Tipo 1 para servidores: Proxmox / ESXi.' },
+          { h: 'Modos de red (¡crucial para seguridad!)', body: 'NAT: tu MV sale a Internet detrás de tu PC, pero nadie de la red local entra. Host-Only / Red Interna: MVs hablan SOLO entre sí, 0 Internet (ideal para pentest local y malware). Bridged (Puente): tu MV aparece como otro equipo real en el Wi-Fi de casa.' }
+        ],
+        mistake: 'Nunca pongas una MV vulnerable (ej. Metasploitable) o una muestra de malware en modo Bridged en tu Wi-Fi. Usa Red Interna / Host-Only y desactiva el portapapeles compartido y carpetas compartidas.',
+        codeLabel: 'Receta ideal de homelab (16 GB RAM recomendados)',
+        code: '1. Kali Linux MV     -> 4 GB RAM · 2 vCPU · 60 GB disco\n   Red 1: NAT (para apt update)\n   Red 2: Host-Only / Red Interna (10.10.20.0/24)\n2. Ubuntu Server MV  -> 2 GB RAM · 2 vCPU · 30 GB\n   Red: Host-Only (solo laboratorio)\n3. SIEM / Wazuh MV   -> 4–6 GB RAM (opcional mes 5)\n\nTIP: Toma un SNAPSHOT limpio nada más instalar Kali.',
+        quiz: [
+          { q: 'Vas a ejecutar un archivo sospechoso de malware en una MV. ¿Qué modo de red debes usar?', opts: ['Bridged (Puente)', 'Host-Only / Red Interna sin Internet', 'Reenvío de puertos al router', 'Compartir carpetas con el host'], ans: 1, exp: 'Aislar la MV sin Internet y desactivar portapapeles/carpetas compartidas evita que el malware se propague a tu red o host.' },
+          { q: '¿Para qué sirve un Snapshot en VirtualBox / VMware / UTM?', opts: ['Aumentar la RAM física', 'Guardar el estado exacto de la MV para revertir en segundos', 'Cifrar el Wi-Fi de tu casa', 'Compilar kernels más rápido'], ans: 1, exp: 'Si rompes Kali o infectas la MV de análisis, regresas al Snapshot limpio al instante.' },
+          { q: '¿Qué ventaja tiene una MV en modo NAT frente a Bridged para tu uso diario?', opts: ['Expone tu MV a toda tu red local', 'Permite salir a Internet sin exponer puertos hacia la LAN', 'No usa CPU', 'Funciona sin sistema operativo'], ans: 1, exp: 'NAT traduce tus salidas a través de la IP del host, protegiendo tu MV de conexiones entrantes no solicitadas.' }
+        ]
+      },
+      {
+        id: 'mod03', phase: 'm1', num: '03', title: 'Sistemas Operativos, CPU y Backups',
+        subtitle: 'Kernel, espacio de usuario, procesos, memoria y regla 3-2-1',
+        duration: '6 min', xp: 55,
+        concept: 'Todo ataque ocurre sobre hardware y un sistema operativo: el kernel controla CPU, RAM, disco y red; el espacio de usuario ejecuta tus programas. Comprender procesos, privilegios y respaldos te diferencia en soporte y SOC.',
+        analogy: 'El kernel es el gerente del banco que tiene las llaves maestras; los programas son clientes en la ventanilla que deben pedirle permiso mediante llamadas al sistema (syscalls).',
+        sections: [
+          { h: 'Ciclo de arranque y persistencia', body: 'UEFI/BIOS → Bootloader → Kernel → Servicios (systemd en Linux / Services.msc en Windows). Los atacantes buscan sobrevivir a reinicios mediante persistencia (cron, tareas programadas, registro Run).' },
+          { h: 'Regla 3-2-1 de backups (anti-ransomware)', body: '3 copias de tus datos, en 2 medios/formatos distintos y 1 copia fuera de sitio u offline (inmutable) para sobrevivir si cifran tu red completa.' }
+        ],
+        mistake: 'Guardar tu "backup" en un disco USB conectado todo el tiempo o sincronizado en tiempo real: el ransomware también lo cifrará.',
+        codeLabel: 'Comprobar arquitectura y recursos',
+        code: '# En Linux / Kali:\nuname -a          # Versión del kernel y arquitectura (x86_64/arm64)\nfree -h           # Memoria RAM libre y en uso\ndf -h             # Espacio en discos\nlscpu | head -n 8 # Núcleos y soporte de virtualización',
+        quiz: [
+          { q: '¿Qué parte del sistema operativo intermedia directamente entre el hardware y las apps?', opts: ['El navegador', 'El Kernel', 'El archivo CSV', 'El DNS'], ans: 1, exp: 'El kernel administra memoria, CPU, dispositivos y controla qué permisos tiene cada proceso.' },
+          { q: 'Según la regla 3-2-1 de backups, ¿qué significa el "1"?', opts: ['1 contraseña para todo', '1 copia fuera de sitio u offline (inmutable)', '1 sola copia en el escritorio', '1 servidor sin firewall'], ans: 1, exp: 'Mantener una copia aislada/offline garantiza recuperación aunque un ataque destruya los respaldos locales.' },
+          { q: 'Si tu MV de Kali va muy lenta en Windows/Mac, ¿qué debes revisar primero?', opts: ['RAM/vCPU asignadas y virtualización activa', 'El fondo de pantalla', 'La versión de HTML', 'El puerto 80'], ans: 0, exp: 'Activar VT-x/AMD-V y asignar al menos 2 vCPU y 4 GB de RAM evita cuellos de botella.' }
+        ]
+      },
+      {
+        id: 'mod04', phase: 'm1', num: '04', title: 'Ingeniería Social, Phishing y MFA',
+        subtitle: 'Pretexting, smishing, BEC, MFA fatigue y Passkeys',
+        duration: '6 min', xp: 60,
+        concept: 'Muchas brechas empiezan con un mensaje convincente, no con un exploit complejo. Tu trabajo es detectar suplantaciones de dominio, urgencia manipulada y proteger identidades con MFA resistente al phishing.',
+        analogy: 'No hace falta romper una bóveda si logras convencer al guardia de que eres el director y te la abre con una sonrisa.',
+        sections: [
+          { h: 'Vectores comunes en empresas', body: 'Spear phishing (personalizado), Smishing (SMS), Vishing (llamadas con voz clonada/IA), BEC (fraude del CEO) y MFA Fatigue (bombardeo de alertas push hasta que aceptas).' },
+          { h: 'Lectura correcta de URLs', body: 'Lee de derecha a izquierda antes de la primera "/". En "https://sat.gob.mx.devolucion-segura.xyz/login", el dominio real que controla el atacante es "devolucion-segura.xyz".' }
+        ],
+        mistake: 'Confiar en que el candadito HTTPS significa "sitio seguro": hoy los atacantes también consiguen certificados TLS gratis para sus páginas falsas.',
+        codeLabel: 'MFA: de menor a mayor seguridad',
+        code: '1. SMS OTP             -> Vulnerable a SIM swapping\n2. App TOTP (6 díg.)   -> Buena, pero phisheable (AiTM)\n3. Push simple         -> Vulnerable a MFA fatigue\n4. Push + Number Match -> Mucho mejor\n5. FIDO2 / Passkeys    -> Resistente al phishing (criptografía ligada al dominio)',
+        quiz: [
+          { q: 'En https://microsoft.com.soporte-clave.net/auth, ¿cuál es el dominio real?', opts: ['microsoft.com', 'soporte-clave.net', 'auth', 'com.soporte'], ans: 1, exp: 'El dominio principal siempre es lo que precede inmediatamente a la primera diagonal "/".' },
+          { q: '¿Qué tipo de MFA es resistente a sitios de phishing (AiTM) porque valida criptográficamente el dominio?', opts: ['SMS', 'Llave FIDO2 / Passkey', 'Pregunta secreta', 'PIN de 4 dígitos'], ans: 1, exp: 'FIDO2/WebAuthn vincula la firma al origen real del navegador; si el dominio es falso, no firma.' },
+          { q: '¿Qué significa que un sitio web tenga candado HTTPS?', opts: ['Es 100% legítimo y confiable', 'La conexión viaja cifrada, pero el sitio podría ser phishing', 'No tiene vulnerabilidades', 'Es del gobierno'], ans: 1, exp: 'HTTPS cifra el canal, no valida las intenciones del dueño del dominio.' }
+        ]
+      },
+
+      // ==================== MES 2: REDES A FONDO ====================
+      {
+        id: 'mod05', phase: 'm2', num: '05', title: 'Modelo OSI (7 Capas) y TCP/IP',
+        subtitle: 'Encapsulamiento, PDUs y qué ataques existen en cada capa',
+        duration: '8 min', xp: 80,
+        concept: 'El modelo OSI divide una comunicación en 7 capas claras. Saber en qué capa ocurre un problema o un ataque (ARP en Capa 2, IP/routing en Capa 3, TCP/puertos en Capa 4, HTTP/DNS en Capa 7) te convierte en un verdadero analista de redes.',
+        analogy: 'Enviar un paquete es como mandar una carta: escribes el mensaje (Capa 7), lo metes en un sobre con piso/oficina (Capa 4), luego otro con dirección postal (Capa 3) y finalmente sube al camión con matrícula (Capa 2).',
+        sections: [
+          { h: 'Las 7 Capas (de abajo hacia arriba)', body: '1 Física (bits, cables/Wi-Fi) · 2 Enlace (tramas, MAC, Switches, ARP) · 3 Red (paquetes, IP, Routers, ICMP) · 4 Transporte (segmentos, TCP/UDP, puertos) · 5 Sesión · 6 Presentación (TLS/encoding) · 7 Aplicación (HTTP, DNS, SSH, SMB).' },
+          { h: '¿Dónde vive cada ataque?', body: 'Capa 2: ARP Spoofing, MAC flooding. Capa 3: IP spoofing, ICMP flood. Capa 4: SYN flood, escaneo de puertos. Capa 7: SQLi, XSS, DNS tunneling, phishing.' }
+        ],
+        mistake: 'Creer que el firewall de puertos (Capa 4) frena ataques web como SQLi (Capa 7): como el tráfico va permitido por el puerto 443, solo un WAF o buen código lo detiene.',
+        codeLabel: 'Mapeo rápido OSI ↔ TCP/IP ↔ Unidad (PDU)',
+        code: 'OSI 7,6,5  = Aplicación   (Datos)    -> HTTP, DNS, SSH\nOSI 4      = Transporte   (Segmento) -> TCP / UDP\nOSI 3      = Internet     (Paquete)  -> IPv4, IPv6, ICMP\nOSI 2      = Enlace       (Trama)    -> Ethernet, MAC, ARP\nOSI 1      = Física       (Bits)     -> Fibra, cobre, RF',
+        quiz: [
+          { q: '¿En qué capa del modelo OSI opera la dirección MAC y un switch tradicional?', opts: ['Capa 1 (Física)', 'Capa 2 (Enlace de datos)', 'Capa 4 (Transporte)', 'Capa 7 (Aplicación)'], ans: 1, exp: 'Las direcciones MAC y tramas Ethernet viven en Capa 2 (Enlace de datos).' },
+          { q: 'Un atacante envía millones de paquetes SYN al puerto 443 sin responder ACK. ¿En qué capa ocurre?', opts: ['Capa 2', 'Capa 3', 'Capa 4 (Transporte)', 'Capa 6'], ans: 2, exp: 'TCP y sus banderas SYN/ACK pertenecen a la Capa 4 (Transporte).' },
+          { q: '¿Qué unidad de datos (PDU) corresponde a la Capa 3 (Red)?', opts: ['Bit', 'Trama (Frame)', 'Paquete (Packet)', 'Segmento'], ans: 2, exp: 'Capa 2 = Trama, Capa 3 = Paquete, Capa 4 = Segmento (TCP) / Datagrama (UDP).' }
+        ]
+      },
+      {
+        id: 'mod06', phase: 'm2', num: '06', title: 'IPv4, Subredes (CIDR) y NAT',
+        subtitle: 'Cálculo de máscaras, rangos privados RFC 1918 y hosts útiles',
+        duration: '9 min', xp: 85,
+        concept: 'En pentesting, redes y SOC leerás rangos como 10.10.20.0/24 o 192.168.1.0/26 todo el día. Dominar CIDR te permite saber cuántos equipos hay en una subred, cuál es el gateway y qué pertenece a tu alcance (scope).',
+        analogy: 'El prefijo /24 indica que los primeros 24 bits identifican la colonia (red) y los 8 bits restantes numeran cada casa (host): 2⁸ - 2 = 254 casas útiles.',
+        sections: [
+          { h: 'Rangos privados (RFC 1918)', body: '10.0.0.0/8 (redes enormes corporativas/cloud) · 172.16.0.0/12 (Docker y empresas) · 192.168.0.0/16 (hogares y oficinas). Loopback: 127.0.0.1 (tu propio equipo). Link-local: 169.254.0.0/16 (incluye metadatos cloud 169.254.169.254).' },
+          { h: 'Regla mental rápida', body: '/24 = 254 hosts · /25 = 126 · /26 = 62 · /27 = 30 · /28 = 14 · /30 = 2 (enlaces punto a punto). Usa nuestra Calculadora CIDR en la pestaña Tools para practicar.' }
+        ],
+        mistake: 'Olvidar restar 2 direcciones (red y broadcast): en un /24 hay 256 IPs totales, pero la .0 es la red y la .255 el broadcast; quedan 254 útiles.',
+        codeLabel: 'Anatomía de 192.168.10.0/24',
+        code: 'Máscara:     255.255.255.0\nRed:         192.168.10.0\nPrimer host: 192.168.10.1   (suele ser gateway)\nÚltimo host: 192.168.10.254\nBroadcast:   192.168.10.255\nHosts útiles: 2^(32-24) - 2 = 254',
+        quiz: [
+          { q: '¿Cuántas direcciones IP de host UTILIZABLES hay en una subred /26?', opts: ['14', '30', '62', '254'], ans: 2, exp: '32 - 26 = 6 bits de host → 2⁶ = 64 - 2 (red y broadcast) = 62 hosts útiles.' },
+          { q: '¿Cuál de estas direcciones IP es PRIVADA (no enrutable en Internet público)?', opts: ['8.8.8.8', '172.20.10.5', '1.1.1.1', '142.250.190.46'], ans: 1, exp: '172.16.0.0 – 172.31.255.255 (172.16.0.0/12) es un rango privado RFC 1918.' },
+          { q: '¿Qué hace NAT en el router de tu casa o en una MV?', opts: ['Cifra los correos electrónicos', 'Traduce IPs privadas a una IP pública para salir a Internet', 'Bloquea SQL Injection', 'Asigna nombres DNS'], ans: 1, exp: 'Network Address Translation permite que múltiples dispositivos privados compartan una IP pública.' }
+        ]
+      },
+      {
+        id: 'mod07', phase: 'm2', num: '07', title: 'TCP/UDP, Handshake y Protocolos',
+        subtitle: 'DNS, DHCP, ARP, HTTP/HTTPS, SSH y SMB explicados',
+        duration: '8 min', xp: 80,
+        concept: 'Cada servicio habla un protocolo distinto. TCP garantiza entrega ordenada con handshake de 3 vías (ideal para web y SSH); UDP es rápido sin conexión (ideal para DNS, DHCP, streaming y WireGuard).',
+        analogy: 'TCP es una llamada telefónica donde confirmas que el otro escucha; UDP es lanzar postales sin esperar acuse de recibo.',
+        sections: [
+          { h: 'Handshake TCP + Cierre', body: 'Apertura: SYN → SYN-ACK → ACK. Un escaneo Nmap -sS envía SYN, recibe SYN-ACK y manda RST sin completar el saludo (half-open).' },
+          { h: 'Protocolos críticos para seguridad', body: 'DNS (53 UDP/TCP), DHCP (67/68), SSH (22), SMB (445 - muy atacado en redes Windows), RDP (3389), MySQL (3306), PostgreSQL (5432), LDAP/Kerberos (389/88).' }
+        ],
+        mistake: 'Exponer puertos administrativos como SSH (22), RDP (3389) o SMB (445) directamente a Internet. Usa VPN (WireGuard) antes de conectarte.',
+        codeLabel: 'Diagnóstico diario desde terminal',
+        code: 'dig +short ejemplo.com A      # Resolver IP\ndig ejemplo.com MX            # Servidores de correo\narp -a                        # Tabla IP -> MAC local\ncurl -svI https://ejemplo.com # TLS + cabeceras HTTP\ntraceroute 1.1.1.1            # Ver saltos de red',
+        quiz: [
+          { q: '¿Qué puerto usa normalmente el protocolo SMB (carpetas compartidas Windows / muy atacado)?', opts: ['22', '53', '445', '8080'], ans: 2, exp: 'SMB opera en TCP 445; exponerlo públicamente es crítico (ej. EternalBlue / ransomware).' },
+          { q: '¿Cuál secuencia inicia una conexión TCP normal?', opts: ['ACK → SYN → FIN', 'SYN → SYN-ACK → ACK', 'HELLO → TLS → GET', 'ARP → DNS → ICMP'], ans: 1, exp: 'El handshake de 3 vías sincroniza números de secuencia con SYN, SYN-ACK y ACK.' },
+          { q: '¿Qué protocolo traduce un nombre como google.com a una dirección IP?', opts: ['DHCP', 'DNS', 'ARP', 'ICMP'], ans: 1, exp: 'DNS es la agenda telefónica de Internet (puerto 53).' }
+        ]
+      },
+      {
+        id: 'mod08', phase: 'm2', num: '08', title: 'Firewalls, VLANs, VPN y Zero Trust',
+        subtitle: 'Segmentación, DMZ, WireGuard y defensa lateral',
+        duration: '7 min', xp: 75,
+        concept: 'La arquitectura de red decide si un ataque afecta a 1 equipo o a toda la empresa. Combinar VLANs, DMZ, firewalls stateful con "default deny" y VPNs cifradas reduce drásticamente el radio de explosión.',
+        analogy: 'Un banco no pone el baño público junto a la bóveda: usa zonas de seguridad separadas y puertas con control independiente.',
+        sections: [
+          { h: 'Zonas típicas: LAN, DMZ y WAN', body: 'WAN es Internet (no confiable). DMZ aloja servidores expuestos (web pública) aislados de la LAN interna donde viven bases de datos y equipos de empleados.' },
+          { h: 'Zero Trust real', body: 'Eliminar la idea de "red interna segura". Cada petición valida identidad fuerte, estado del dispositivo (¿está parcheado?) y permiso mínimo.' }
+        ],
+        mistake: 'Configurar reglas "allow any any" en un firewall porque "si no deja de funcionar la app". Identifica el puerto e IP exactos que necesita.',
+        codeLabel: 'Reglas defensivas con UFW (Linux)',
+        code: 'sudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow from 10.10.20.0/24 to any port 22 proto tcp\nsudo ufw allow 443/tcp\nsudo ufw status verbose',
+        quiz: [
+          { q: '¿Dónde debes ubicar un servidor web público para proteger la base de datos interna?', opts: ['En la DMZ', 'En la red de invitados', 'En el laptop del CEO', 'Sin firewall'], ans: 0, exp: 'La DMZ aísla servicios expuestos a Internet para evitar acceso directo a la LAN interna.' },
+          { q: '¿Cuál es la mejor política base para un firewall en producción?', opts: ['Permitir todo excepto 5 IPs', 'Denegar todo por defecto y abrir solo lo necesario', 'Abrir 1–1024', 'Desactivarlo de noche'], ans: 1, exp: 'Default deny (lista blanca) minimiza tu superficie de ataque.' },
+          { q: '¿Qué busca prevenir la segmentación mediante VLANs?', opts: ['El movimiento lateral libre tras un compromiso inicial', 'Que exista DNS', 'El cifrado TLS', 'Las copias de seguridad'], ans: 0, exp: 'Separar IoT, invitados, oficinas y servidores contiene incidentes.' }
+        ]
+      },
+
+      // ==================== MES 3: LINUX A FONDO ====================
+      {
+        id: 'mod09', phase: 'm3', num: '09', title: 'Terminal Linux y Sistema de Archivos',
+        subtitle: 'Navegación, /etc, /var, /proc, pipes, grep y find',
+        duration: '8 min', xp: 85,
+        concept: 'En ciberseguridad vivirás en la terminal Linux. Dominar el árbol de directorios y encadenar comandos con pipes (|) te permite analizar gigabytes de logs en segundos.',
+        analogy: 'Un pipe (|) es una línea de ensamblaje: la salida de un comando entra directamente como materia prima al siguiente.',
+        sections: [
+          { h: 'Directorios clave que debes memorizar', body: '/etc (configuraciones) · /var/log (registros y logs) · /home (usuarios) · /root (home de root) · /tmp (temporal escribible por todos) · /proc (info viva del kernel y procesos) · /bin y /usr/bin (ejecutables).' },
+          { h: 'Combos poderosos', body: 'find busca archivos por nombre, permiso o dueño; grep filtra líneas; awk/cut extraen columnas; sort | uniq -c cuenta repeticiones (oro puro en análisis de logs).' }
+        ],
+        mistake: 'Olvidar que Linux distingue mayúsculas de minúsculas (Auth.log ≠ auth.log) y que ejecutar "rm -rf" no pasa por la papelera.',
+        codeLabel: 'Comandos esenciales de supervivencia',
+        code: 'ls -la /etc/ssh\ngrep -i "failed" /var/log/auth.log | awk \'{print $11}\' | sort | uniq -c | sort -nr\nfind / -name "*.conf" -writable 2>/dev/null\ncat access.log | head -n 20',
+        quiz: [
+          { q: '¿En qué directorio de Linux se guardan normalmente los archivos de configuración del sistema (como sshd_config)?', opts: ['/tmp', '/etc', '/var', '/boot'], ans: 1, exp: '/etc almacena la configuración global del sistema y servicios.' },
+          { q: '¿Qué hace el operador pipe "|" en Linux?', opts: ['Borra un archivo', 'Envía la salida de un comando como entrada al siguiente', 'Crea una conexión SSH', 'Cambia permisos'], ans: 1, exp: 'Los pipes permiten encadenar filtros como grep | sort | uniq -c.' },
+          { q: '¿Para qué sirve añadir "2>/dev/null" al final de un comando find?', opts: ['Guardar contraseñas', 'Ocultar mensajes de error (ej. Permission denied)', 'Ejecutarlo como root', 'Subirlo a Internet'], ans: 1, exp: 'El descriptor 2 es stderr; redirigirlo a /dev/null limpia la salida.' }
+        ]
+      },
+      {
+        id: 'mod10', phase: 'm3', num: '10', title: 'Usuarios, Permisos, SUID y sudo',
+        subtitle: 'rwx, octal chmod, chown, /etc/shadow y mínimo privilegio',
+        duration: '8 min', xp: 85,
+        concept: 'Linux es multiusuario y casi todo es un archivo con permisos para Propietario (u), Grupo (g) y Otros (o). Entender permisos te sirve tanto para blindar servidores como para encontrar vectores de escalada.',
+        analogy: 'r=4 (leer), w=2 (escribir), x=1 (ejecutar). Sumas los valores: 6=rw-, 5=r-x, 7=rwx. Usa la herramienta chmod en Tools para dominarlo.',
+        sections: [
+          { h: '/etc/passwd vs /etc/shadow', body: '/etc/passwd es legible por todos y lista usuarios, UID y shell. /etc/shadow contiene los hashes de contraseñas y solo root puede leerlo.' },
+          { h: 'Permisos especiales', body: 'SUID (4000): el binario corre con el dueño del archivo (riesgo si es root). Sticky bit (1000) en /tmp: evita que borres archivos ajenos.' }
+        ],
+        mistake: 'Arreglar un error de permisos aplicando "chmod 777" en producción. Eso permite que cualquier usuario o proceso comprometido modifique o ejecute el archivo.',
+        codeLabel: 'Gestión segura de permisos',
+        code: 'chmod 600 ~/.ssh/id_ed25519    # Llave privada (rw-------)\nchmod 644 index.html           # Web estática (rw-r--r--)\nchmod 750 /srv/scripts/app.sh  # Solo dueño y grupo\nsudo chown www-data:www-data /var/www/html\nid                             # Ver tu UID y grupos',
+        quiz: [
+          { q: '¿Qué representa "-rwxr-x---" en formato octal?', opts: ['777', '750', '644', '700'], ans: 1, exp: 'rwx = 4+2+1 = 7, r-x = 4+0+1 = 5, --- = 0 → 750.' },
+          { q: '¿Qué archivo guarda los hashes de contraseñas en Linux (legible solo por root)?', opts: ['/etc/passwd', '/etc/shadow', '/etc/hosts', '/var/log/syslog'], ans: 1, exp: '/etc/shadow protege los hashes con acceso restringido a root/shadow.' },
+          { q: '¿Cuál es el riesgo de dar "chmod 777" a un script que corre con cron como root?', opts: ['Cualquier usuario puede editarlo e inyectar comandos como root', 'Se borra automáticamente', 'Bloquea SSH', 'Consume mucha RAM'], ans: 0, exp: 'Un script escribible ejecutado por root es un vector clásico de escalada de privilegios.' }
+        ]
+      },
+      {
+        id: 'mod11', phase: 'm3', num: '11', title: 'Procesos, Servicios (systemd) y Logs',
+        subtitle: 'ps, ss -tulnp, systemctl, journalctl y cronjobs',
+        duration: '7 min', xp: 80,
+        concept: 'Cuando auditas o investigas un servidor Linux necesitas responder en minutos: ¿qué procesos corren?, ¿qué puertos están abiertos?, ¿qué servicio los levantó? y ¿quién se conectó?',
+        analogy: 'Es la radiografía médica del servidor: el pulso (CPU), los oídos abiertos (puertos) y la bitácora (logs).',
+        sections: [
+          { h: 'Diagnóstico en vivo', body: 'ps auxf muestra el árbol padre→hijo (¿por qué nginx lanzó una bash?). ss -tulnp mapea cada puerto abierto con su proceso (PID).' },
+          { h: 'Logs y persistencia', body: 'journalctl -u ssh muestra eventos de SSH. Revisa crontab -l, /etc/crontab y timers de systemd para detectar persistencia no autorizada.' }
+        ],
+        mistake: 'Matar un proceso sospechoso antes de revisar su línea de comando, conexión abierta y archivo binario: pierdes la evidencia de cómo entró.',
+        codeLabel: 'Comandos de triaje en Linux',
+        code: 'ps auxf | head -n 25            # Árbol de procesos\nss -tulnp                       # Puertos TCP/UDP en escucha\nsystemctl status ssh            # Estado del servicio\njournalctl -u ssh -n 30         # Últimos logs SSH\ncrontab -l                      # Tareas programadas',
+        quiz: [
+          { q: '¿Qué comando moderno muestra puertos TCP/UDP abiertos junto con el PID y nombre del proceso?', opts: ['ss -tulnp', 'echo $PATH', 'mkdir -p', 'ls /etc'], ans: 0, exp: 'ss -tulnp reemplaza al clásico netstat para inspeccionar sockets en escucha.' },
+          { q: '¿Qué anomalía en "ps auxf" suele delatar una intrusión web?', opts: ['Que exista systemd', 'Un proceso hijo /bin/sh o python lanzado por www-data/nginx', 'Que haya 4 núcleos', 'Tener actualizado apt'], ans: 1, exp: 'Un servidor web normalmente no debería generar una shell interactiva.' },
+          { q: '¿Qué herramienta consulta los registros estructurados de systemd?', opts: ['journalctl', 'nano', 'ping', 'tar'], ans: 0, exp: 'journalctl permite filtrar por servicio (-u), tiempo (--since) y severidad.' }
+        ]
+      },
+      {
+        id: 'mod12', phase: 'm3', num: '12', title: 'Hardening de Servidores Linux y SSH',
+        subtitle: 'Llaves Ed25519, sshd_config, fail2ban y parches',
+        duration: '7 min', xp: 80,
+        concept: 'Endurecer (hardening) un servidor es reducir su superficie de ataque: quitar servicios innecesarios, exigir autenticación por llave SSH, bloquear fuerza bruta y mantener actualizaciones de seguridad al día.',
+        analogy: 'Entregar un servidor por defecto es como abrir una tienda con las puertas sin seguro; hardening es poner cerraduras de alta seguridad y cámaras.',
+        sections: [
+          { h: 'SSH blindado en 4 líneas', body: '1) Crea llave Ed25519 en tu equipo. 2) Copia la pública con ssh-copy-id. 3) Desactiva PasswordAuthentication y PermitRootLogin en /etc/ssh/sshd_config. 4) Restringe acceso con firewall y fail2ban.' },
+          { h: 'Mantenimiento continuo', body: 'Usa unattended-upgrades para parches críticos y audita regularmente cuentas inactivas, puertos abiertos y archivos SUID.' }
+        ],
+        mistake: 'Desactivar PasswordAuthentication en SSH antes de probar que tu llave pública realmente funciona en una SEGUNDA sesión abierta. ¡Puedes dejarte fuera!',
+        codeLabel: 'Generar llave SSH Ed25519 y endurecer',
+        code: 'ssh-keygen -t ed25519 -C "mi-lab"\nssh-copy-id analista@10.10.20.10\n\n# /etc/ssh/sshd_config:\nPermitRootLogin no\nPasswordAuthentication no\nAllowUsers analista\n\nsudo systemctl reload ssh',
+        quiz: [
+          { q: '¿Qué algoritmo moderno se recomienda hoy para generar nuevas llaves SSH?', opts: ['DSA 1024', 'RSA 512', 'Ed25519', 'MD5'], ans: 2, exp: 'Ed25519 es rápido, seguro y genera llaves cortas y fuertes.' },
+          { q: '¿Qué hace la herramienta fail2ban en un servidor SSH?', opts: ['Cifra el disco', 'Bloquea temporalmente IPs tras múltiples intentos fallidos', 'Crea backups en la nube', 'Escanea SQLi'], ans: 1, exp: 'fail2ban lee logs como auth.log y añade reglas de firewall automáticas contra fuerza bruta.' },
+          { q: '¿Cuál es el paso seguro antes de desactivar el login por contraseña en SSH?', opts: ['Reiniciar el router', 'Probar el acceso por llave en otra terminal sin cerrar la actual', 'Borrar /etc/shadow', 'Cambiar el puerto a 80'], ans: 1, exp: 'Mantener la sesión actual abierta evita quedarte bloqueado si hay un error de configuración.' }
+        ]
+      },
+
+      // ==================== MES 4: KALI LINUX Y PENTESTING ====================
+      {
+        id: 'mod13', phase: 'm4', num: '13', title: 'Kali Linux: Uso Profesional en MV',
+        subtitle: 'Estructura de herramientas, apt, wordlists y Burp Suite',
+        duration: '8 min', xp: 90,
+        concept: 'Kali Linux no te hace hacker por instalarlo: es una caja de herramientas Debian preconfigurada (nmap, Burp Suite, Wireshark, Metasploit, ffuf, hashcat, sqlmap). Tu valor real está en saber la metodología detrás de cada herramienta.',
+        analogy: 'Tener el mejor bisturí del mundo no te convierte en cirujano; primero entiendes la anatomía (redes, Linux, web).',
+        sections: [
+          { h: 'Buenas prácticas en Kali MV', body: 'Usa el usuario estándar "kali" (no root todo el tiempo). Actualiza con "sudo apt update && sudo apt full-upgrade". Organiza cada proyecto/CTF en carpetas: recon/, scans/, notes/, loot/. Guarda un Snapshot antes de probar herramientas.' },
+          { h: 'Wordlists y entorno', body: 'Kali trae /usr/share/wordlists/ (incluye rockyou.txt.gz). Descomprime solo cuando la necesites: sudo gzip -d /usr/share/wordlists/rockyou.txt.gz.' }
+        ],
+        mistake: 'Usar Kali como tu sistema operativo principal para banca, correo y tareas diarias. Kali está diseñado para auditoría y laboratorio en una MV aislada.',
+        codeLabel: 'Arranque rápido de una sesión de auditoría',
+        code: 'sudo apt update && sudo apt full-upgrade -y\nmkdir -p ~/labs/maquina1/{recon,scans,web,notes}\ncd ~/labs/maquina1\n# Verificar IP en la red del laboratorio:\nip -br a\n# Ver wordlists disponibles:\nls /usr/share/wordlists/',
+        quiz: [
+          { q: '¿Dónde suele venir preinstalada la wordlist rockyou.txt en Kali Linux?', opts: ['/etc/rockyou', '/usr/share/wordlists/', '/var/log/', '/tmp/'], ans: 1, exp: 'Kali guarda sus diccionarios estándar bajo /usr/share/wordlists/.' },
+          { q: '¿Por qué no se recomienda usar Kali como sistema diario para cuentas personales?', opts: ['No reproduce video', 'Su perfil y herramientas priorizan testing, no uso personal/ofimática segura', 'No soporta Wi-Fi', 'Es ilegal tenerlo'], ans: 1, exp: 'Mantenlo aislado en una Máquina Virtual con Snapshots y red controlada.' },
+          { q: '¿Cuál es el comando recomendado para actualizar Kali de forma completa?', opts: ['sudo apt update && sudo apt full-upgrade -y', 'sudo rm -rf /', 'nmap --update', 'chmod 777 /'], ans: 0, exp: 'full-upgrade gestiona correctamente cambios de dependencias en la rama rolling de Kali.' }
+        ]
+      },
+      {
+        id: 'mod14', phase: 'm4', num: '14', title: 'OSINT y Enumeración con Nmap',
+        subtitle: 'Reconocimiento pasivo vs activo y lectura de banners',
+        duration: '9 min', xp: 95,
+        concept: 'La enumeración es la fase que separa al principiante del profesional: descubrir cada subdominio, puerto, versión de servicio y tecnología te muestra la superficie exacta de ataque (solo sobre objetivos autorizados).',
+        analogy: 'Antes de auditar un edificio con permiso del dueño, revisas los planos, todas las puertas, ventanas, cerraduras y horarios.',
+        sections: [
+          { h: 'Pasivo (OSINT) vs Activo', body: 'Pasivo: crt.sh (certificados TLS), WHOIS, DNS público, GitHub dorks (sin tocar el objetivo). Activo: enviar sondas con Nmap, enum de rutas web (ffuf/gobuster) o banners SMB.' },
+          { h: 'Banderas de Nmap que debes dominar', body: '-sS (SYN stealth), -sV (versiones), -sC (scripts seguros por defecto), -p- (todos los 65,535 puertos), -oA (guarda salida en 3 formatos para tu reporte).' }
+        ],
+        mistake: 'Escanear solo los 1,000 puertos por defecto y concluir que "no hay nada": muchos servicios internos corren en puertos altos (ej. 8080, 8443, 9200, 30000+).',
+        codeLabel: 'Flujo real de Nmap en laboratorio',
+        code: '# 1) Escaneo rápido de puertos abiertos\nnmap -p- --min-rate 1000 -T4 10.10.20.4 -oN scans/ports.txt\n\n# 2) Versiones y scripts solo en los puertos hallados\nnmap -sC -sV -p 22,80,8080 10.10.20.4 -oA scans/detailed\n\n# 3) Fuzzing web (lab autorizado)\nffuf -u http://10.10.20.4/FUZZ -w /usr/share/wordlists/dirb/common.txt -mc 200,301,403',
+        quiz: [
+          { q: '¿Qué combinación de banderas de Nmap guarda resultados en 3 formatos (normal, XML y grepable)?', opts: ['-sV', '-oA', '-p-', '-Pn'], ans: 1, exp: '-oA <nombre> genera .nmap, .xml y .gnmap automáticamente para documentación.' },
+          { q: '¿Cuál es un ejemplo de reconocimiento PASIVO (OSINT)?', opts: ['Escanear puertos con Nmap -p-', 'Consultar certificados públicos en crt.sh', 'Probar rutas con ffuf', 'Conectar por SSH'], ans: 1, exp: 'Consultar fuentes externas públicas no envía paquetes directos al servidor objetivo.' },
+          { q: '¿Por qué es importante escanear los 65,535 puertos (-p-) en un pentest?', opts: ['Muchos servicios críticos o paneles corren en puertos no estándar altos', 'Acelera el Wi-Fi', 'Desactiva firewalls', 'Cambia la IP'], ans: 0, exp: 'Limitarse a --top-ports 1000 puede ocultar paneles admin, APIs o bases de datos en puertos altos.' }
+        ]
+      },
+      {
+        id: 'mod15', phase: 'm4', num: '15', title: 'Burp Suite y OWASP Top 10 Web',
+        subtitle: 'Proxy HTTP, IDOR/BOLA, SQLi, XSS, SSRF y defensas',
+        duration: '10 min', xp: 110,
+        concept: 'La mayoría de prácticas junior y bug bounties giran en torno a seguridad web y APIs. Burp Suite actúa como proxy entre tu navegador y la app para inspeccionar, repetir y modificar peticiones HTTP reales.',
+        analogy: 'Burp Suite es como leer en cámara lenta cada carta que tu navegador envía al servidor, revisando qué datos confía el backend sin validar.',
+        sections: [
+          { h: 'Las 4 fallas más rentables de aprender primero', body: '1) Broken Access Control / IDOR (cambiar /api/users/12 por /13). 2) SQL Injection (concatenar input en SQL; se corrige con Prepared Statements). 3) XSS (ejecutar JS en víctima; se corrige con textContent/escaping + CSP). 4) SSRF (hacer que el servidor pida URLs internas como 169.254.169.254).' },
+          { h: 'Flujo en Burp Suite', body: 'Proxy (interceptar tráfico) → HTTP History (entender la app) → Repeater (probar cambios uno por uno con seguridad).' }
+        ],
+        mistake: 'Confiar solo en escáneres automáticos (como lanzar sqlmap a ciegas). Los fallos de lógica de negocio e IDOR casi siempre se encuentran pensando manualmente con Repeater.',
+        codeLabel: 'Código vulnerable vs seguro (Backend & DOM)',
+        code: '// SQLi - SEGURO (Prepared Statement):\ndb.execute("SELECT * FROM users WHERE email = ?", [email]);\n\n// XSS - SEGURO (DOM):\nel.textContent = userComment; // nunca innerHTML con input\n\n// Cookie segura:\nSet-Cookie: sid=xyz; HttpOnly; Secure; SameSite=Lax',
+        quiz: [
+          { q: '¿Qué pestaña de Burp Suite te permite modificar y reenviar una petición HTTP varias veces manualmente?', opts: ['Repeater', 'Dashboard', 'Logger', 'Settings'], ans: 0, exp: 'Repeater es la herramienta más usada para probar parámetros, headers y control de acceso.' },
+          { q: '¿Cuál es la mitigación definitiva contra SQL Injection?', opts: ['Ocultar el campo en HTML', 'Consultas parametrizadas (Prepared Statements)', 'Usar Base64', 'Cambiar de navegador'], ans: 1, exp: 'Separan completamente la lógica SQL de los datos introducidos por el usuario.' },
+          { q: '¿Qué atributo de cookie evita que un script XSS la lea con document.cookie?', opts: ['HttpOnly', 'Domain', 'Path', 'Max-Age'], ans: 0, exp: 'HttpOnly bloquea el acceso a la cookie desde JavaScript.' }
+        ]
+      },
+      {
+        id: 'mod16', phase: 'm4', num: '16', title: 'Metasploit, Shells y Escalada',
+        subtitle: 'Flujo ético, reverse/bind shell, SUID, sudo y reporte',
+        duration: '9 min', xp: 110,
+        concept: 'En laboratorios autorizados (Metasploitable, HTB, TryHackMe) aprendes cómo se valida un riesgo real desde el acceso inicial hasta la escalada de privilegios, para poder explicarle al cliente el impacto exacto y cómo remediarlo.',
+        analogy: 'Un reporte profesional no solo dice "hay una grieta"; demuestra por qué es peligrosa y da el plano exacto para repararla.',
+        sections: [
+          { h: 'Reverse Shell vs Bind Shell', body: 'En una Bind Shell, la víctima abre un puerto y tú te conectas (suele bloquearlo el firewall). En una Reverse Shell, la víctima se conecta de vuelta a tu listener en Kali (ej. nc -lvnp 4444).' },
+          { h: 'Checklist de escalada en Linux', body: '1) sudo -l (¿permisos mal configurados?). 2) Binarios SUID raros (find / -perm -4000). 3) Cronjobs escribibles. 4) Contraseñas en .env, backups o historial. 5) Consultar GTFOBins para entender el riesgo de cada binario.' }
+        ],
+        mistake: 'Ejecutar exploits de Metasploit sin leer qué hacen: podrías tumbar un servicio en producción. Revisa siempre "info" y "show options" antes de probar en un lab.',
+        codeLabel: 'Comandos clave de auditoría y Metasploit',
+        code: '# En Kali (lab autorizado):\nmsfconsole -q\nmsf6 > search vsftpd 2.3.4\n\n# Auditoría local post-acceso (Linux):\nsudo -l\nfind / -perm -4000 -type f 2>/dev/null\ncat /etc/crontab\n# Verificar secretos en archivos de config:\ngrep -rn "password" /var/www/ 2>/dev/null',
+        quiz: [
+          { q: 'En una Reverse Shell, ¿quién inicia la conexión de red?', opts: ['El equipo víctima hacia el listener del auditor', 'El router ISP', 'El servidor DNS', 'Siempre el navegador'], ans: 0, exp: 'Al iniciarse de adentro hacia afuera, suele atravesar firewalls salientes permisivos.' },
+          { q: '¿Qué comando muestra qué binarios puedes ejecutar como superusuario sin o con contraseña?', opts: ['sudo -l', 'whoami', 'pwd', 'cat /etc/hosts'], ans: 0, exp: 'sudo -l enumera tus privilegios asignados en /etc/sudoers.' },
+          { q: '¿Cuál es el entregable más importante de un pentest profesional?', opts: ['Solo una captura de terminal', 'Un informe claro con riesgo, evidencia (PoC) y pasos de remediación', 'Borrar los logs', 'Publicarlo en redes'], ans: 1, exp: 'Las empresas pagan por entender el riesgo de negocio y saber exactamente cómo corregirlo.' }
+        ]
+      },
+
+      // ==================== MES 5: BLUE TEAM, SOC Y AD ====================
+      {
+        id: 'mod17', phase: 'm5', num: '17', title: 'Criptografía Aplicada, PKI y TLS',
+        subtitle: 'Hashing + salt, AES-GCM, RSA/ECC, X.509 y firmas',
+        duration: '8 min', xp: 95,
+        concept: 'La criptografía moderna se apoya en algoritmos públicos y probados (nunca inventes el tuyo). Debes distinguir claramente codificación (Base64), hashing (SHA-256/Argon2id), cifrado simétrico (AES-GCM) y asimétrico (RSA/ECDSA).',
+        analogy: 'PKI es el sistema de pasaportes de Internet: una Autoridad Certificadora (CA) firma el pasaporte (certificado X.509) de un sitio para confirmar que su llave pública es auténtica.',
+        sections: [
+          { h: '¿Cómo funciona TLS 1.3 en HTTPS?', body: '1) El servidor presenta su certificado X.509. 2) Tu navegador verifica la cadena de confianza (CA). 3) Acuerdan una llave de sesión efímera (ECDHE). 4) Todo el tráfico se cifra rápidamente con AES-GCM o ChaCha20.' },
+          { h: 'Contraseñas seguras en backend', body: 'Jamás MD5 ni SHA-1 ni texto plano. Usa Argon2id o bcrypt con salt aleatorio único por usuario para frenar ataques por diccionario y GPU.' }
+        ],
+        mistake: 'Confundir cifrado con Base64 o guardar llaves secretas de cifrado dentro del repositorio Git o en el código JavaScript del frontend.',
+        codeLabel: 'Verificar certificado TLS y hash de archivo',
+        code: '# Inspeccionar certificado TLS de un servidor:\nopenssl s_client -connect ejemplo.com:443 -servername ejemplo.com </dev/null 2>/dev/null | openssl x509 -noout -dates -issuer -subject\n\n# Comprobar integridad de una ISO (ej. Kali):\nsha256sum kali-linux.iso',
+        quiz: [
+          { q: '¿Qué algoritmo debes elegir para almacenar contraseñas en una base de datos?', opts: ['Base64', 'MD5', 'Argon2id con salt único', 'SHA-1 sin salt'], ans: 2, exp: 'Argon2id resiste fuerza bruta en GPU/ASIC y añade un salt único por cuenta.' },
+          { q: 'En HTTPS, ¿qué asegura que la llave pública del banco no sea falsa?', opts: ['La firma de una Autoridad Certificadora (CA) en el certificado X.509', 'El tamaño de la URL', 'El color del navegador', 'El puerto 80'], ans: 0, exp: 'El navegador confía en CAs raíz preinstaladas para validar la cadena de confianza.' },
+          { q: '¿Por qué TLS combina criptografía asimétrica y simétrica?', opts: ['Por moda', 'La asimétrica autentica y acuerda la clave; la simétrica cifra rápido los datos', 'Para no usar TCP', 'Para evitar DNS'], ans: 1, exp: 'AES-GCM/ChaCha20 son órdenes de magnitud más rápidos para grandes volúmenes de tráfico.' }
+        ]
+      },
+      {
+        id: 'mod18', phase: 'm5', num: '18', title: 'Wireshark, tcpdump y PCAP',
+        subtitle: 'Filtros display/BPF, Follow TCP Stream y detección C2',
+        duration: '8 min', xp: 95,
+        concept: 'En el SOC o durante una investigación forense de red, los archivos PCAP te cuentan la verdad exacta de qué entró y qué salió. Saber filtrar rápido en Wireshark es una habilidad top en entrevistas de prácticas.',
+        analogy: 'Si los logs son un resumen escrito de lo que pasó, un PCAP es la grabación completa en video de cada palabra dicha en la red.',
+        sections: [
+          { h: 'Filtros que usarás siempre', body: 'ip.addr == 10.10.20.4 · tcp.port == 445 · tcp.flags.syn == 1 && tcp.flags.ack == 0 (escaneos SYN) · http.request.method == "POST" · dns.qry.name contains "evil". Clic derecho → Follow → TCP Stream para leer una sesión completa.' },
+          { h: 'Indicios de tráfico malicioso', body: 'Credenciales en HTTP/FTP/Telnet (texto plano), exfiltración por subdominios DNS larguísimos, user-agents raros (python-requests, curl) o conexiones periódicas constantes (beaconing C2).' }
+        ],
+        mistake: 'Abrir una captura de varios GB sin filtros o olvidar capturar con el modo correcto. En servidores usa "tcpdump -w captura.pcap" y luego ábrela en Wireshark.',
+        codeLabel: 'Comandos tcpdump listos para entrevista',
+        code: '# Capturar tráfico DNS de un host:\nsudo tcpdump -i eth0 host 10.10.20.4 and port 53 -n\n\n# Guardar tráfico completo para Wireshark:\nsudo tcpdump -i eth0 -s 0 -w incidente.pcap\n\n# Leer resumen rápido sin GUI:\ntcpdump -r incidente.pcap -n -c 25',
+        quiz: [
+          { q: '¿Qué filtro en Wireshark aísla intentos de apertura de conexión (útil para ver escaneos SYN)?', opts: ['http.cookie', 'tcp.flags.syn == 1 && tcp.flags.ack == 0', 'udp.port == 53', 'eth.dst'], ans: 1, exp: 'Muestra únicamente paquetes SYN sin ACK, típicos de escaneos o SYN floods.' },
+          { q: '¿Qué acción en Wireshark te permite reconstruir la conversación legible completa de una conexión HTTP?', opts: ['Follow → TCP Stream', 'Exportar CSV', 'Cambiar fuente', 'Filtrar ARP'], ans: 0, exp: 'Follow TCP Stream junta todos los paquetes en orden de secuencia.' },
+          { q: '¿Qué sugiere encontrar consultas DNS cada 30 segundos hacia subdominios aleatorios de un dominio .xyz?', opts: ['Actualización normal de reloj', 'Posible beaconing o tunneling C2', 'Respaldo local', 'Un error de teclado'], ans: 1, exp: 'Las consultas periódicas o con payloads codificados en DNS suelen indicar canal oculto/C2.' }
+        ]
+      },
+      {
+        id: 'mod19', phase: 'm5', num: '19', title: 'SIEM, SOC y Respuesta (NIST)',
+        subtitle: 'Correlación, Wazuh/Splunk, IoCs y orden de volatilidad',
+        duration: '9 min', xp: 100,
+        concept: 'Un SIEM (como Wazuh, Splunk, Microsoft Sentinel o Elastic) recolecta logs de cientos de equipos en un solo lugar para detectar patrones de ataque y alertar al equipo SOC en tiempo real.',
+        analogy: 'Sin SIEM, revisar servidores es leer 500 libros distintos a oscuras; con SIEM, tienes un buscador instantáneo con alarmas automáticas.',
+        sections: [
+          { h: 'Ciclo NIST SP 800-61 de respuesta a incidentes', body: '1) Preparación (playbooks, backups, SIEM). 2) Detección y Análisis (confirmar verdadero vs falso positivo). 3) Contención (aislar host, bloquear IP/cuenta). 4) Erradicación (limpiar persistencia, parchear). 5) Recuperación (monitorear y restaurar). 6) Lecciones aprendidas.' },
+          { h: 'Orden de volatilidad forense', body: 'Primero preserva lo que se borra al apagar: registros CPU/caché → RAM y conexiones activas → procesos → archivos temporales → disco duro → backups.' }
+        ],
+        mistake: 'Apagar o formatear de inmediato un equipo infectado: destruyes la RAM (claves, procesos fileless) y nunca sabrás cómo entró el atacante ni si sigue en otro host.',
+        codeLabel: 'Consultas conceptuales en un SIEM (KQL / SPL)',
+        code: '// Ejemplo detección fuerza bruta (Windows Event 4625):\nSecurityEvent\n| where EventID == 4625\n| summarize intentos = count() by Account, IpAddress\n| where intentos >= 10\n\n// Nota: monta Wazuh gratis en una MV para tu CV!',
+        quiz: [
+          { q: 'Detectas un endpoint con posible malware activo. ¿Qué haces PRIMERO para contener sin perder evidencia?', opts: ['Aislarlo de la red (EDR/switch) preservando RAM y logs', 'Formatear el disco', 'Apagarlo desenchufándolo', 'Reinstalar Chrome'], ans: 0, exp: 'Aislar la red corta la propagación y C2 mientras preserva la evidencia volátil.' },
+          { q: '¿Qué es un "Falso Positivo" en un SOC?', opts: ['Un ataque real exitoso', 'Una alerta que resultó ser actividad legítima', 'Un virus cifrado', 'Un backup dañado'], ans: 1, exp: 'Distinguir verdaderos positivos de falsos positivos es el pan de cada día de un analista SOC L1.' },
+          { q: '¿Qué dato se pierde primero si apagas una computadora comprometida?', opts: ['Disco duro SSD', 'Memoria RAM y conexiones activas', 'Cinta de backup', 'Logs enviados al SIEM'], ans: 1, exp: 'La RAM es volátil: los procesos en memoria y claves temporales desaparecen sin energía.' }
+        ]
+      },
+      {
+        id: 'mod20', phase: 'm5', num: '20', title: 'Active Directory y Windows',
+        subtitle: 'Dominios, Kerberos, GPO y Event IDs clave para SOC',
+        duration: '9 min', xp: 105,
+        concept: 'Más del 85% de las empresas medianas y grandes usan Active Directory (AD) para gestionar usuarios, contraseñas y equipos Windows. Saber leer Event IDs y entender Kerberos te destaca inmediatamente en entrevistas de prácticas.',
+        analogy: 'Active Directory es el directorio y oficina de pasaportes de la empresa; el Domain Controller emite boletos (Kerberos TGT/TGS) para entrar a cada servicio sin escribir tu clave en todas partes.',
+        sections: [
+          { h: 'Event IDs imprescindibles de Windows (memorízalos)', body: '4624: Inicio de sesión exitoso · 4625: Login fallido (fuerza bruta/password spraying) · 4688: Proceso creado (mejor con línea de comandos) · 4720: Usuario creado · 7045: Nuevo servicio instalado (posible persistencia).' },
+          { h: 'Riesgos clásicos en AD', body: 'Password spraying, Kerberoasting (pedir tickets de servicio con claves débiles), exceso de permisos de Domain Admin y falta de segmentación de cuentas (Tiering).' }
+        ],
+        mistake: 'Usar la cuenta de Domain Admin para navegar por Internet o iniciar sesión en estaciones de trabajo comunes: expone credenciales privilegiadas en memoria.',
+        codeLabel: 'Consultas rápidas PowerShell (Admin/DFIR)',
+        code: '# Últimos 10 logins fallidos (Event ID 4625):\nGet-WinEvent -FilterHashtable @{LogName="Security";ID=4625} -MaxEvents 10\n\n# Servicios locales sospechosos:\nGet-Service | Where-Object {$_.Status -eq "Running"}\n\n# Verificar privilegios de tu usuario actual:\nwhoami /all',
+        quiz: [
+          { q: '¿Qué Event ID de Windows indica un inicio de sesión FALLIDO?', opts: ['4624', '4625', '4720', '7045'], ans: 1, exp: '4624 = login exitoso, 4625 = login fallido.' },
+          { q: '¿Qué protocolo usa principalmente Active Directory para autenticación moderna mediante tickets?', opts: ['Kerberos (puerto 88)', 'Telnet', 'FTP', 'SNMP'], ans: 0, exp: 'Kerberos emite tickets (TGT/TGS) para autenticación centralizada.' },
+          { q: '¿Qué indica normalmente el Event ID 7045 en el log de Sistema de Windows?', opts: ['Se instaló un nuevo servicio (posible persistencia)', 'Se abrió Notepad', 'Se apagó el monitor', 'Expiró DNS'], ans: 0, exp: 'Los atacantes suelen instalar servicios para lograr persistencia con privilegios SYSTEM.' }
+        ]
+      },
+
+      // ==================== MES 6: AVANZADO, CLOUD Y PRÁCTICAS ====================
+      {
+        id: 'mod21', phase: 'm6', num: '21', title: 'Seguridad Cloud y Contenedores',
+        subtitle: 'IAM, S3 públicos, IMDSv2, Docker no-root y K8s RBAC',
+        duration: '9 min', xp: 115,
+        concept: 'En AWS, GCP y Azure la seguridad gira alrededor de la identidad (IAM), no solo del perímetro de red. La mayoría de brechas cloud vienen de permisos "*" excesivos, almacenamiento público, llaves subidas a Git o contenedores privilegiados.',
+        analogy: 'Un contenedor Docker comparte el kernel del servidor anfitrión: correrlo como --privileged es como darle la llave maestra de todo el edificio a un inquilino.',
+        sections: [
+          { h: 'Hardening esencial Cloud', body: 'MFA obligatorio en root/admin, principio de mínimo privilegio en políticas IAM, roles temporales (nunca access keys fijas), bloqueo de buckets públicos y activación de CloudTrail/Audit Logs.' },
+          { h: 'Docker y CI/CD seguros', body: 'Usa imágenes mínimas (alpine/distroless), define USER no-root, escanea con Trivy en GitHub Actions y guarda secretos en Secret Manager / Vault.' }
+        ],
+        mistake: 'Subir un archivo .env con llaves de AWS o OpenAI a un repositorio Git y creer que borrarlo en el siguiente commit lo soluciona: ¡los bots escanean el historial público en segundos!',
+        codeLabel: 'Dockerfile endurecido (producción)',
+        code: 'FROM node:22-alpine\nRUN addgroup -S app && adduser -S app -G app\nWORKDIR /app\nCOPY --chown=app:app package*.json ./\nRUN npm ci --omit=dev\nCOPY --chown=app:app . .\nUSER app\nCMD ["node", "server.js"]',
+        quiz: [
+          { q: 'Si subes por accidente una API key a un repositorio Git público, ¿qué debes hacer primero?', opts: ['Solo borrarla en un nuevo commit', 'Revocar/rotar la llave de inmediato y limpiar historial', 'Poner el repo privado mañana', 'Cambiar el README'], ans: 1, exp: 'Cualquiera (y bots automáticos) ya pudo leerla; solo rotarla/revocarla elimina el riesgo.' },
+          { q: '¿Qué directiva en un Dockerfile evita que la aplicación corra como root?', opts: ['USER app', 'EXPOSE 80', 'FROM ubuntu', 'ENV ROOT=0'], ans: 0, exp: 'USER app cambia la identidad de ejecución a un usuario sin privilegios.' },
+          { q: '¿Qué característica de AWS mitiga que un SSRF robe credenciales temporales de una instancia EC2?', opts: ['IMDSv2 (requiere token de sesión PUT)', 'Desactivar HTTPS', 'Abrir puerto 22', 'Usar IAM "*"'], ans: 0, exp: 'IMDSv2 exige un header de token obtenido vía PUT, frenando SSRF simples vía GET.' }
+        ]
+      },
+      {
+        id: 'mod22', phase: 'm6', num: '22', title: 'Threat Modeling y MITRE ATT&CK',
+        subtitle: 'STRIDE, Pirámide del Dolor, CVSS + EPSS + KEV',
+        duration: '9 min', xp: 115,
+        concept: 'A nivel senior previenes fallos antes de escribir código. STRIDE estructura el análisis de amenazas de un diseño, y MITRE ATT&CK es el idioma universal para describir tácticas y técnicas de atacantes reales.',
+        analogy: 'En vez de esperar a que roben una tienda para comprar cámaras, revisas los planos con el arquitecto antes de construir.',
+        sections: [
+          { h: 'STRIDE (6 categorías)', body: 'S Spoofing (identidad falsa) · T Tampering (alteración de datos) · R Repudiation (sin logs para probar acciones) · I Information Disclosure (fuga) · D Denial of Service · E Elevation of Privilege.' },
+          { h: 'Priorizar vulnerabilidades con criterio', body: 'No parches solo por CVSS 9.8. Evalúa: 1) ¿Está expuesta a Internet? 2) ¿Existe exploit público/activo (CISA KEV / EPSS alto)? 3) ¿Cuál es el impacto al negocio?' }
+        ],
+        mistake: 'Intentar bloquear únicamente hashes MD5 o IPs sueltas: un atacante los cambia en 5 segundos. Apunta hacia lo alto de la Pirámide del Dolor (comportamientos y TTPs).',
+        codeLabel: 'Pirámide del Dolor (fácil → difícil de evadir)',
+        code: '1. Hash de archivo (trivial cambiar)\n2. Dirección IP\n3. Dominios\n4. Artefactos de red / host\n5. Herramientas (ej. mimikatz)\n6. TTPs (técnicas MITRE ATT&CK -> T1059, T1003...)',
+        quiz: [
+          { q: 'En STRIDE, ¿qué amenaza ocurre cuando un sistema NO guarda logs y un usuario niega haber borrado registros?', opts: ['Repudiation (Repudio)', 'Spoofing', 'DoS', 'Tampering'], ans: 0, exp: 'Sin auditoría/firmas confiables no puedes demostrar quién ejecutó la acción.' },
+          { q: '¿Qué combinación da mejor priorización de vulnerabilidades que usar CVSS solo?', opts: ['CVSS + EPSS + CISA KEV + criticidad del activo', 'Orden alfabético', 'Solo el año del CVE', 'El color del logo'], ans: 0, exp: 'Combina severidad técnica con probabilidad de explotación real y valor de negocio.' },
+          { q: '¿Qué nivel de la Pirámide del Dolor cuesta MÁS al atacante modificar?', opts: ['IP', 'Hash MD5', 'Sus TTPs (Tácticas, Técnicas y Procedimientos)', 'Nombre de archivo'], ans: 2, exp: 'Detectar comportamientos/TTPs obliga al adversario a cambiar toda su operativa.' }
+        ]
+      },
+      {
+        id: 'mod23', phase: 'm6', num: '23', title: 'Análisis de Malware y YARA',
+        subtitle: 'Estático vs dinámico en MV aislada, entropía y firmas',
+        duration: '9 min', xp: 120,
+        concept: 'Analizar malware significa extraer sus indicadores (hashes, dominios, comportamiento) dentro de una MV completamente aislada para defender a toda la organización escribiendo reglas como YARA o Sigma.',
+        analogy: 'El análisis estático es una radiografía sin encender el artefacto; el dinámico es encenderlo dentro de una cámara acorazada para ver qué intenta tocar.',
+        sections: [
+          { h: 'Flujo estático básico (sin ejecutar)', body: '1) Hash SHA-256 (buscar en VirusTotal sin subir archivos confidenciales). 2) file muestra.bin (tipo real, aunque diga .pdf). 3) strings para hallar URLs/IPs/APIs. 4) Entropía (> 7.3 suele indicar packer o cifrado).' },
+          { h: 'Reglas YARA', body: 'Lenguaje estándar para detectar patrones de texto, bytes hexadecimales o expresiones regulares dentro de archivos o memoria.' }
+        ],
+        mistake: 'Subir documentos internos sensibles a plataformas públicas de sandboxing (como VirusTotal): otras cuentas premium pueden descargarlos. Consulta solo el hash primero.',
+        codeLabel: 'Triaje estático + Regla YARA básica',
+        code: 'file muestra.bin && sha256sum muestra.bin\nstrings -n 6 muestra.bin | grep -iE "http|powershell|cmd"\n\nrule Script_Ofuscado {\n  strings:\n    $a = "powershell" nocase\n    $b = "-EncodedCommand" nocase\n  condition:\n    $a and $b\n}',
+        quiz: [
+          { q: 'Un ejecutable tiene entropía 7.9 (sobre 8.0) y casi ningún string legible. ¿Qué significa probablemente?', opts: ['Es texto plano limpio', 'Está empaquetado (packed) o cifrado', 'Es una imagen vacía', 'Es un archivo HTML'], ans: 1, exp: 'Alta entropía suele delatar compresión o cifrado para ocultar el código real.' },
+          { q: '¿Qué debes hacer antes de subir un archivo sospechoso de tu empresa a VirusTotal?', opts: ['Buscar primero su hash SHA-256 por privacidad', 'Abrirlo en tu PC real', 'Reenviarlo por email', 'Cambiarle el nombre a .jpg'], ans: 0, exp: 'Subir archivos internos puede filtrar información confidencial a terceros.' },
+          { q: '¿Para qué sirven las reglas YARA?', opts: ['Identificar y clasificar malware por patrones de bytes/texto', 'Aumentar velocidad Wi-Fi', 'Configurar VLANs', 'Hacer backups'], ans: 0, exp: 'YARA es el estándar de detección basada en patrones en archivos y memoria.' }
+        ]
+      },
+      {
+        id: 'mod24', phase: 'm6', num: '24', title: 'Listo para Prácticas: Portafolio y CV',
+        subtitle: 'Homelab en GitHub, certificaciones y preguntas de entrevista',
+        duration: '8 min', xp: 140,
+        concept: 'Las empresas no contratan practicantes que "saben todo", sino quienes demuestran bases sólidas, curiosidad comprobable, ética y buena comunicación. Un homelab documentado vale más que 10 cursos vistos sin practicar.',
+        analogy: 'Tu GitHub con writeups y un diagrama de tu homelab es tu "taller abierto": le prueba al entrevistador que sí metes las manos.',
+        sections: [
+          { h: 'Qué poner en tu portafolio de 6 meses', body: '1) Diagrama de tu homelab en MV (Kali + Ubuntu + Wazuh SIEM) con reglas de red. 2) 5–10 writeups limpios de retos legales (TryHackMe/OverTheWire/HTB) enfocados en causa raíz y mitigación. 3) 2 scripts propios en Python/Bash (ej. analizador de logs auth.log).' },
+          { h: 'Certificaciones recomendadas para empezar', body: 'Fundamentos/Defensa: Google Cybersecurity, ISC2 CC, CompTIA Security+ o Microsoft SC-900. Práctica ofensiva inicial: eJPT (INE) o PortSwigger Academy (¡gratis y excelente para web!).' }
+        ],
+        mistake: 'Poner en el CV "experto en Kali Linux" o "hacking ético avanzado" sin poder explicar cómo funciona TCP, una subred /24, DNS o cómo mitigar SQLi.',
+        codeLabel: 'Preguntas clásicas de entrevista (¡prepáralas!)',
+        code: '1. ¿Qué pasa paso a paso al escribir google.com en el navegador?\n2. Diferencia entre TCP y UDP, y entre hashing y cifrado.\n3. ¿Qué haces si detectas un login SSH exitoso desde un país raro?\n4. ¿Cómo mitigas SQL Injection y XSS?\n5. ¿Cómo ves los puertos abiertos en Linux? (ss -tulnp)',
+        quiz: [
+          { q: '¿Qué proyecto impresiona más a un reclutador para unas prácticas en ciberseguridad?', opts: ['Una lista de 50 videos vistos', 'Un homelab documentado (Kali + SIEM Wazuh) y scripts propios en GitHub', 'Decir "sé Kali"', 'Un CV sin proyectos'], ans: 1, exp: 'Demostrar proyectos reales documentados prueba disciplina, criterio técnico y capacidad de comunicación.' },
+          { q: '¿Qué plataforma gratuita es el estándar mundial para dominar seguridad web y Burp Suite?', opts: ['PortSwigger Web Security Academy', 'Un sitio de películas', 'Un PDF de 2005', 'Solo redes sociales'], ans: 0, exp: 'PortSwigger Academy ofrece laboratorios interactivos gratuitos de SQLi, XSS, SSRF, IDOR y más.' },
+          { q: 'Si en una entrevista no sabes una pregunta técnica avanzada, ¿qué es mejor responder?', opts: ['Inventar una respuesta', 'Ser honesto, razonar con tus fundamentos y explicar cómo lo investigarías', 'Quedarte callado', 'Cambiar de tema'], ans: 1, exp: 'En prácticas valoran muchísimo la honestidad técnica, lógica de pensamiento y ganas de aprender.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 8 INTERACTIVE TERMINAL MISSIONS (Linux, Kali, Redes, Blue & Red Team)
+    // =========================================================================
+    const TERM_LABS = [
+      {
+        id: 'lab1', tag: 'MV/Base64', title: 'Alerta Base64', xp: 60,
+        brief: 'Hallaste un archivo alerta.txt en tu carpeta. Léelo y decodifica el texto Base64 para capturar la bandera.',
+        hint: 'Ejecuta "ls", luego "cat alerta.txt" y finalmente "decode Q0lCRVJSVVRBe2Jhc2U2NF9ub19lc19jaWZyYWRvfQ=="',
+        quick: ['ls', 'cat alerta.txt', 'decode Q0lCRVJSVVRBe2Jhc2U2NF9ub19lc19jaWZyYWRvfQ=='],
+        flag: 'CIBERRUTA{base64_no_es_cifrado}',
+        files: {
+          'alerta.txt': 'Cadena encontrada en memoria:\nQ0lCRVJSVVRBe2Jhc2U2NF9ub19lc19jaWZyYWRvfQ==\n(Usa: decode <base64>)',
+          'readme.txt': 'Recuerda: Base64 es codificación, jamás cifrado seguro.'
+        }
+      },
+      {
+        id: 'lab2', tag: 'Linux', title: 'Llave SSH Expuesta', xp: 75,
+        brief: 'Tu llave privada id_ed25519 tiene permisos 777 (abierta a cualquiera). Revisa y corrígela con chmod.',
+        hint: 'Usa "ls -la" para comprobar y luego "chmod 600 id_ed25519".',
+        quick: ['ls -la', 'chmod 600 id_ed25519'],
+        flag: 'CIBERRUTA{permiso_600_aplicado}',
+        files: { 'id_ed25519': '[LLAVE PRIVADA SSH SIMULADA]' }
+      },
+      {
+        id: 'lab3', tag: 'SOC Logs', title: 'Fuerza Bruta SSH', xp: 85,
+        brief: 'Analiza auth.log e identifica qué IP realizó varios intentos fallidos contra root. Envía CIBERRUTA{IP}',
+        hint: 'Ejecuta "grep Failed auth.log" y observa la IP atacante repetida.',
+        quick: ['grep Failed auth.log', 'submit CIBERRUTA{185.220.101.45}'],
+        flag: 'CIBERRUTA{185.220.101.45}',
+        files: {
+          'auth.log': [
+            'Dec 22 09:10:02 srv sshd[1021]: Accepted publickey for ana from 10.0.1.14 port 51200',
+            'Dec 22 09:11:10 srv sshd[1040]: Failed password for admin from 185.220.101.45 port 44120',
+            'Dec 22 09:11:12 srv sshd[1042]: Failed password for root from 185.220.101.45 port 44124',
+            'Dec 22 09:11:14 srv sshd[1044]: Failed password for root from 185.220.101.45 port 44129',
+            'Dec 22 09:12:01 srv sshd[1050]: Accepted publickey for ops from 10.0.1.22 port 50911'
+          ].join('\n')
+        }
+      },
+      {
+        id: 'lab4', tag: 'Redes/DNS', title: 'Registro TXT Oculto', xp: 90,
+        brief: 'Investiga el dominio interno "corp.lab" usando DNS para encontrar un registro TXT con información filtrada.',
+        hint: 'Ejecuta "dig corp.lab TXT" para ver el registro de texto.',
+        quick: ['ip a', 'dig corp.lab TXT'],
+        flag: 'CIBERRUTA{dns_txt_enumerado}',
+        files: { 'scope.txt': 'Dominio autorizado de lab: corp.lab' }
+      },
+      {
+        id: 'lab5', tag: 'Kali/Nmap', title: 'Escaneo Autorizado', xp: 95,
+        brief: 'Escanea el host "10.10.20.4" (lab aislado) para detectar qué servicio en texto plano está expuesto.',
+        hint: 'Ejecuta "nmap -sV 10.10.20.4".',
+        quick: ['cat scope.txt', 'nmap -sV 10.10.20.4'],
+        flag: 'CIBERRUTA{telnet_23_inseguro}',
+        files: { 'scope.txt': 'Objetivo autorizado: 10.10.20.4/32 (Red interna MV).' }
+      },
+      {
+        id: 'lab6', tag: 'Escalada', title: 'Vector SUID en Linux', xp: 110,
+        brief: 'Obtuviste una shell básica en una MV de práctica. Busca binarios SUID o privilegios sudo para detectar la falla.',
+        hint: 'Ejecuta "find / -perm -4000" o "sudo -l".',
+        quick: ['whoami', 'sudo -l', 'find / -perm -4000'],
+        flag: 'CIBERRUTA{suid_vim_peligroso}',
+        files: { 'notas.txt': 'Busca binarios con bit SUID inusuales que puedan abrir una shell.' }
+      },
+      {
+        id: 'lab7', tag: 'Web/SQLi', title: 'Rastro de Inyección SQL', xp: 115,
+        brief: 'Inspecciona access.log y descubre qué parámetro HTTP fue atacado con SQL Injection. Envía CIBERRUTA{parametro}',
+        hint: 'Ejecuta "grep OR access.log" para ver la petición maliciosa.',
+        quick: ['grep OR access.log', 'submit CIBERRUTA{categoria}'],
+        flag: 'CIBERRUTA{categoria}',
+        files: {
+          'access.log': [
+            '10.0.2.15 - "GET /index.html HTTP/1.1" 200 1840',
+            '10.0.2.15 - "GET /productos?pagina=2 HTTP/1.1" 200 3210',
+            '198.51.100.77 - "GET /productos?categoria=1\'%20OR%201=1-- HTTP/1.1" 500 942',
+            '10.0.2.15 - "GET /assets/app.js HTTP/1.1" 200 8420'
+          ].join('\n')
+        }
+      },
+      {
+        id: 'lab8', tag: 'Malware', title: 'Strings de Binario', xp: 125,
+        brief: 'En tu MV aislada tienes una muestra sospechosa llamada muestra.bin. Extrae sus cadenas legibles para revelar el dominio C2.',
+        hint: 'Ejecuta "strings muestra.bin" (¡sin ejecutar el binario!).',
+        quick: ['ls', 'file muestra.bin', 'strings muestra.bin'],
+        flag: 'CIBERRUTA{c2_detectado_estatico}',
+        files: { 'muestra.bin': '[ARCHIVO BINARIO ELF SIMULADO - NO EJECUTAR]' }
+      }
+    ];
+
+    // =========================================================================
+    // VM NETWORK TOPOLOGY SIMULATOR (4 practical homelab scenarios)
+    // =========================================================================
+    const VM_SCENARIOS = [
+      {
+        id: 'vm1',
+        title: 'Analizar un archivo sospechoso de malware',
+        desc: 'Descargaste una muestra para análisis estático/dinámico en tu MV de laboratorio. ¿Qué modo de red eliges?',
+        best: 'Host-Only / Red Interna (sin Internet)',
+        opts: ['Bridged (Puente)', 'Host-Only / Red Interna (sin Internet)', 'NAT con carpetas compartidas', 'DMZ pública'],
+        exp: 'Aislar la MV sin Internet y desactivar portapapeles/carpetas compartidas impide propagación lateral o comunicación C2 real.'
+      },
+      {
+        id: 'vm2',
+        title: 'Actualizar Kali con "sudo apt full-upgrade"',
+        desc: 'Acabas de instalar Kali Linux en tu MV y quieres bajar actualizaciones sin exponer puertos de Kali a tu Wi-Fi.',
+        best: 'NAT',
+        opts: ['Red Interna sin Internet', 'NAT', 'Bridged sin firewall', 'Desactivar red'],
+        exp: 'NAT permite que Kali salga a Internet detrás de tu IP anfitrión sin aceptar conexiones entrantes de otros equipos en la LAN.'
+      },
+      {
+        id: 'vm3',
+        title: 'Practicar Nmap entre Kali MV y Metasploitable MV',
+        desc: 'Quieres escanear una máquina intencionalmente vulnerable (Metasploitable) desde Kali sin ponerla en riesgo en tu red real.',
+        best: 'Red Interna / Host-Only',
+        opts: ['Bridged en Wi-Fi público', 'Red Interna / Host-Only', 'Reenvío de puertos en el router', 'Wi-Fi de invitados'],
+        exp: 'Así Kali y Metasploitable se ven directamente (ej. 10.10.20.0/24) en total aislamiento de Internet y de tu familia/oficina.'
+      },
+      {
+        id: 'vm4',
+        title: 'Conectar un dispositivo físico de tu casa a un servidor MV',
+        desc: 'Creaste un servidor web de pruebas confiable (Ubuntu actualizado) en MV y quieres probarlo desde tu iPhone en tu red Wi-Fi privada.',
+        best: 'Bridged (Puente) en red privada confiable',
+        opts: ['Bridged (Puente) en red privada confiable', 'Red Interna', 'Desactivar tarjeta de red', 'Solo localhost'],
+        exp: 'Bridged asigna a la MV una IP propia de tu LAN doméstica para que tu iPhone pueda alcanzarla (solo con servicios seguros/parcheados).'
+      }
+    ];
+
+    // =========================================================================
+    // PHISHING INSPECTOR (6 realistic cases)
+    // =========================================================================
+    const PHISHING_CASES = [
+      { id: 'p1', kind: 'Correo', sender: 'Soporte <alertas@mibanco-verificacion-segura.net>', subject: 'URGENTE: Cuenta suspendida en 2 horas', body: 'Detectamos un cargo inusual. Verifica ahora en https://mibanco.com.acceso-cliente.net/login o bloquearemos tu tarjeta.', isPhishing: true, flags: ['Dominio real: acceso-cliente.net', 'Urgencia artificial', 'Amenaza inmediata'], exp: 'Phishing clásico usando "mibanco.com." como subdominio falso.' },
+      { id: 'p2', kind: 'Aviso interno', sender: 'TI Corporativo <ti@tuempresa.com>', subject: 'Mantenimiento programado este sábado', body: 'De 02:00 a 04:00 aplicaremos parches de rutina. No necesitas ingresar claves ni abrir enlaces. Dudas en la mesa de ayuda oficial.', isPhishing: false, flags: ['Dominio corporativo real', 'Sin enlaces ni solicitud de clave', 'Tono informativo'], exp: 'Comunicación legítima sin tácticas de manipulación.' },
+      { id: 'p3', kind: 'SMS (Smishing)', sender: '+52 55 0000 1984', body: 'Paqueteria: No se entrego tu paquete. Paga $18 MXN de reenvio aqui: http://rastreo-paq.xyz/pago', isPhishing: true, flags: ['HTTP sin cifrado', 'Dominio .xyz sospechoso', 'Cobro pequeño gancho'], exp: 'Smishing para capturar datos completos de tu tarjeta bancaria.' },
+      { id: 'p4', kind: 'Correo (BEC)', sender: 'Dirección <ceo.privado@gmail.com>', subject: 'Confidencial - ¿estás disponible?', body: 'Estoy en junta y no puedo hablar. Compra 4 tarjetas de regalo digitales de $2,000 y mándame los códigos por aquí.', isPhishing: true, flags: ['Correo @gmail.com gratuito', 'Secretismo y urgencia', 'Tarjetas de regalo'], exp: 'Fraude BEC (Business Email Compromise); siempre verifica por llamada directa.' },
+      { id: 'p5', kind: 'Notificación Push', sender: 'App MFA Corporativa', subject: 'Solicitud de inicio de sesión (6 veces en 2 min)', body: 'No estabas intentando entrar, pero tu teléfono no deja de vibrar pidiendo "Aprobar acceso".', isPhishing: true, flags: ['Múltiples intentos no solicitados', 'MFA Fatigue (Push bombing)'], exp: 'Rechaza inmediatamente y cambia tu contraseña: ya tienen tu clave y buscan agotarte.' },
+      { id: 'p6', kind: 'Correo', sender: 'GitHub <noreply@github.com>', subject: 'Nuevo inicio de sesión reconocido en tu cuenta', body: 'Si fuiste tú, puedes ignorar este mensaje. Si no reconoces la actividad, entra manualmente a github.com/settings/security.', isPhishing: false, flags: ['Remitente oficial github.com', 'No fuerza clic en enlace raro', 'Tono preventivo normal'], exp: 'Alerta legítima que incluso indica ir manualmente a la configuración.' }
+    ];
+
+    // =========================================================================
+    // 32 FLASHCARDS (across all 6 months)
+    // =========================================================================
+    const FLASHCARDS = [
+      { id: 'f01', phase: 'm1', q: '¿Qué protege la Tríada CIA?', a: 'Confidencialidad, Integridad y Disponibilidad.' },
+      { id: 'f02', phase: 'm1', q: 'Diferencia entre Autenticación y Autorización', a: 'Autenticación confirma quién eres; Autorización define qué puedes hacer.' },
+      { id: 'f03', phase: 'm1', q: '¿Qué modo de red de MV usar para analizar malware?', a: 'Host-Only / Red Interna sin Internet (y sin carpetas ni portapapeles compartidos).' },
+      { id: 'f04', phase: 'm1', q: '¿Qué es la regla 3-2-1 de backups?', a: '3 copias, 2 medios distintos, 1 copia fuera de sitio u offline (inmutable).' },
+      { id: 'f05', phase: 'm1', q: '¿Qué MFA resiste ataques de phishing (AiTM)?', a: 'Llaves de hardware FIDO2 / Passkeys (ligadas criptográficamente al dominio).' },
+      { id: 'f06', phase: 'm2', q: 'Las 7 capas OSI (1 a 7)', a: 'Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación.' },
+      { id: 'f07', phase: 'm2', q: '¿En qué capa OSI viven MAC/Switches y en cuál IP/Routers?', a: 'MAC/Switches en Capa 2 (Enlace). IP/Routers en Capa 3 (Red).' },
+      { id: 'f08', phase: 'm2', q: '¿Cuántos hosts útiles hay en /24, /26 y /30?', a: '/24 → 254 · /26 → 62 · /30 → 2.' },
+      { id: 'f09', phase: 'm2', q: 'Los 3 rangos privados IPv4 (RFC 1918)', a: '10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16.' },
+      { id: 'f10', phase: 'm2', q: 'Orden del handshake TCP y diferencia con UDP', a: 'SYN → SYN-ACK → ACK. TCP es fiable/orientado a conexión; UDP es rápido sin conexión.' },
+      { id: 'f11', phase: 'm2', q: 'Puertos: SSH, DNS, HTTP, HTTPS, SMB, RDP', a: 'SSH 22 · DNS 53 · HTTP 80 · HTTPS 443 · SMB 445 · RDP 3389.' },
+      { id: 'f12', phase: 'm3', q: '¿Qué se guarda en /etc, /var/log y /proc?', a: '/etc: configuraciones · /var/log: registros · /proc: estado vivo del kernel y procesos.' },
+      { id: 'f13', phase: 'm3', q: 'Diferencia entre /etc/passwd y /etc/shadow', a: 'passwd lista usuarios (legible por todos); shadow guarda hashes (solo root).' },
+      { id: 'f14', phase: 'm3', q: '¿Qué valor octal corresponde a -rw------- y -rwxr-x---?', a: '600 (llaves SSH) y 750.' },
+      { id: 'f15', phase: 'm3', q: 'Comando Linux para ver puertos abiertos + PID', a: 'ss -tulnp' },
+      { id: 'f16', phase: 'm3', q: '3 pasos clave de hardening SSH', a: 'Llaves Ed25519, PasswordAuthentication no, PermitRootLogin no (+ fail2ban/UFW).' },
+      { id: 'f17', phase: 'm4', q: '¿Dónde vive la wordlist rockyou.txt en Kali?', a: '/usr/share/wordlists/' },
+      { id: 'f18', phase: 'm4', q: '¿Qué hacen las banderas de Nmap -sS -sV -sC -p- -oA?', a: 'SYN scan, versiones, scripts seguros, todos los 65,535 puertos, guardar en 3 formatos.' },
+      { id: 'f19', phase: 'm4', q: '¿Para qué sirve Repeater en Burp Suite?', a: 'Modificar y reenviar peticiones HTTP manualmente para probar lógica, IDOR, SQLi, XSS.' },
+      { id: 'f20', phase: 'm4', q: 'Mitigación definitiva contra SQLi y contra XSS', a: 'SQLi: Prepared Statements. XSS: escaping/textContent + CSP.' },
+      { id: 'f21', phase: 'm4', q: 'Diferencia entre Reverse Shell y Bind Shell', a: 'En Reverse Shell la víctima inicia la conexión hacia el listener del auditor.' },
+      { id: 'f22', phase: 'm4', q: 'Primer comando de escalada de privilegios en Linux', a: 'sudo -l (además de buscar SUID con find / -perm -4000).' },
+      { id: 'f23', phase: 'm5', q: '¿Qué algoritmo usar para guardar contraseñas en BD?', a: 'Argon2id (o bcrypt/scrypt) con salt único.' },
+      { id: 'f24', phase: 'm5', q: 'Filtro Wireshark para aislar escaneos SYN', a: 'tcp.flags.syn == 1 && tcp.flags.ack == 0' },
+      { id: 'f25', phase: 'm5', q: 'Las 6 fases de respuesta a incidentes NIST', a: 'Preparación, Detección/Análisis, Contención, Erradicación, Recuperación, Lecciones.' },
+      { id: 'f26', phase: 'm5', q: 'Orden de volatilidad forense', a: 'Registros CPU → RAM/conexiones activas → procesos → temporales → disco → backups.' },
+      { id: 'f27', phase: 'm5', q: 'Event IDs Windows: 4624, 4625, 4688, 7045', a: '4624 éxito · 4625 fallo · 4688 proceso creado · 7045 servicio instalado.' },
+      { id: 'f28', phase: 'm6', q: '¿Por qué es peligroso --privileged en Docker?', a: 'Desactiva el aislamiento del contenedor y facilita el escape hacia el host.' },
+      { id: 'f29', phase: 'm6', q: '¿Qué significan las letras de STRIDE?', a: 'Spoofing, Tampering, Repudiation, Info Disclosure, Denial of Service, Elevation of Privilege.' },
+      { id: 'f30', phase: 'm6', q: '¿Qué indica una entropía > 7.5 en un binario?', a: 'Probable archivo comprimido, cifrado o empaquetado (packed).' },
+      { id: 'f31', phase: 'm6', q: '¿Para qué sirven las reglas YARA?', a: 'Detectar y clasificar malware mediante patrones de texto/bytes y condiciones lógicas.' },
+      { id: 'f32', phase: 'm6', q: '¿Qué es lo mejor para destacar en entrevistas de prácticas?', a: 'Homelab documentado (Kali + Wazuh), writeups enfocados en remediación y fundamentos claros.' }
+    ];
+
+    // =========================================================================
+    // 24-WEEK INTERNSHIP STUDY CHECKLIST (6 months)
+    // =========================================================================
+    const WEEKS = [
+      // Mes 1
+      { w: 1, m: 'Mes 1', txt: 'Instalar VirtualBox/VMware/UTM y tomar Snapshot limpio' },
+      { w: 2, m: 'Mes 1', txt: 'Montar Kali Linux MV en red NAT + Host-Only' },
+      { w: 3, m: 'Mes 1', txt: 'Completar módulos 01–04 + dominar MFA/Phishing' },
+      { w: 4, m: 'Mes 1', txt: 'Configurar backup 3-2-1 personal y gestor de claves' },
+      // Mes 2
+      { w: 5, m: 'Mes 2', txt: 'Dominar las 7 capas OSI y sus protocolos principales' },
+      { w: 6, m: 'Mes 2', txt: 'Practicar 15 ejercicios de subredes CIDR (/24–/30)' },
+      { w: 7, m: 'Mes 2', txt: 'Instalar Wireshark y capturar tu propio handshake TCP' },
+      { w: 8, m: 'Mes 2', txt: 'Configurar UFW y entender NAT, DMZ, VLAN y Zero Trust' },
+      // Mes 3
+      { w: 9, m: 'Mes 3', txt: 'Completar OverTheWire Bandit (niveles 0–15)' },
+      { w: 10, m: 'Mes 3', txt: 'Dominar permisos octales (chmod), chown y /etc/shadow' },
+      { w: 11, m: 'Mes 3', txt: 'Practicar análisis de logs con grep, awk, sort y uniq -c' },
+      { w: 12, m: 'Mes 3', txt: 'Endurecer SSH en Ubuntu MV (Ed25519 + fail2ban + UFW)' },
+      // Mes 4
+      { w: 13, m: 'Mes 4', txt: 'Montar Metasploitable o DVWA en Red Interna aislada' },
+      { w: 14, m: 'Mes 4', txt: 'Practicar Nmap (-sC -sV -p-) y enumeración de servicios' },
+      { w: 15, m: 'Mes 4', txt: 'Completar 10 labs gratis en PortSwigger (SQLi/XSS/IDOR)' },
+      { w: 16, m: 'Mes 4', txt: 'Resolver 3 máquinas Easy (HTB/THM) y escribir sus writeups' },
+      // Mes 5
+      { w: 17, m: 'Mes 5', txt: 'Revisar TLS con openssl y verificar hashes SHA-256' },
+      { w: 18, m: 'Mes 5', txt: 'Resolver 2 retos de análisis PCAP en Wireshark' },
+      { w: 19, m: 'Mes 5', txt: 'Montar Wazuh SIEM en MV y generar una alerta SSH' },
+      { w: 20, m: 'Mes 5', txt: 'Estudiar Active Directory, Kerberos y Event IDs 4624/4625/7045' },
+      // Mes 6
+      { w: 21, m: 'Mes 6', txt: 'Hardening de un Dockerfile no-root y escaneo con Trivy' },
+      { w: 22, m: 'Mes 6', txt: 'Hacer un Threat Model STRIDE de una app web propia' },
+      { w: 23, m: 'Mes 6', txt: 'Escribir 1 regla YARA y 1 script Python analizador de logs' },
+      { w: 24, m: 'Mes 6', txt: 'Publicar portafolio en GitHub, pulir CV y practicar entrevistas' }
+    ];
+
+    const PORTS_DB = [
+      { port: '21', proto: 'TCP', name: 'FTP', layer: '7', note: 'Texto plano; riesgo de credenciales expuestas. Usa SFTP (22).' },
+      { port: '22', proto: 'TCP', name: 'SSH / SFTP', layer: '7', note: 'Acceso remoto cifrado. Endurecer con Ed25519 + fail2ban.' },
+      { port: '23', proto: 'TCP', name: 'Telnet', layer: '7', note: 'Obsoleto y sin cifrado. Reemplazar siempre por SSH.' },
+      { port: '25', proto: 'TCP', name: 'SMTP', layer: '7', note: 'Correo saliente. Proteger con SPF, DKIM y DMARC.' },
+      { port: '53', proto: 'UDP/TCP', name: 'DNS', layer: '7', note: 'Resolución de nombres. Vigilar DNS tunneling/exfiltración.' },
+      { port: '67/68', proto: 'UDP', name: 'DHCP', layer: '7', note: 'Asigna IP/gateway. Mitigar rogue DHCP con snooping.' },
+      { port: '80', proto: 'TCP', name: 'HTTP', layer: '7', note: 'Web sin cifrar. Redirigir siempre a HTTPS (443).' },
+      { port: '88', proto: 'TCP/UDP', name: 'Kerberos', layer: '7', note: 'Autenticación AD mediante tickets TGT/TGS.' },
+      { port: '139/445', proto: 'TCP', name: 'SMB', layer: '7', note: 'Carpetas Windows. Muy atacado por ransomware; jamás exponer a WAN.' },
+      { port: '389/636', proto: 'TCP', name: 'LDAP/LDAPS', layer: '7', note: 'Consultas de directorio Active Directory (preferir 636 cifrado).' },
+      { port: '443', proto: 'TCP/UDP', name: 'HTTPS / QUIC', layer: '7', note: 'Web cifrada con TLS. Requiere HSTS, CSP y cookies seguras.' },
+      { port: '3306', proto: 'TCP', name: 'MySQL', layer: '7', note: 'Base de datos. Nunca expuesta a Internet público.' },
+      { port: '3389', proto: 'TCP/UDP', name: 'RDP', layer: '7', note: 'Escritorio remoto Windows. Exigir VPN + MFA + NLA.' },
+      { port: '5432', proto: 'TCP', name: 'PostgreSQL', layer: '7', note: 'Base de datos relacional. Acceso solo desde subred backend.' },
+      { port: '8080/8443', proto: 'TCP', name: 'HTTP Alt / Proxy', layer: '7', note: 'Usado por Burp Suite, paneles admin, Tomcat o APIs.' }
+    ];
+
+    const BADGES = [
+      { id: 'b1', icon: '🛡️', name: 'Primer Paso', desc: '1 lección completada', check: s => s.completed.length >= 1 },
+      { id: 'b2', icon: '🖥️', name: 'Arquitecto MV', desc: 'Supera el sim. de MVs', check: s => s.vmDone.length >= 3 },
+      { id: 'b3', icon: '🌐', name: 'Domina Redes', desc: 'Completa todo Mes 2', check: s => MODULES.filter(m => m.phase === 'm2').every(m => s.completed.includes(m.id)) },
+      { id: 'b4', icon: '🐧', name: 'Admin Linux', desc: 'Completa todo Mes 3', check: s => MODULES.filter(m => m.phase === 'm3').every(m => s.completed.includes(m.id)) },
+      { id: 'b5', icon: '🐉', name: 'Operador Kali', desc: '4 retos de terminal', check: s => s.labsDone.length >= 4 },
+      { id: 'b6', icon: '🎣', name: 'Ojo Clínico', desc: '4 casos de phishing', check: s => s.phishDone.length >= 4 },
+      { id: 'b7', icon: '⚡', name: 'Rápido y Seguro', desc: 'Gana un Speed-Quiz', check: s => (s.speedWins || 0) >= 1 },
+      { id: 'b8', icon: '🧠', name: 'Memoria Activa', desc: '10 flashcards dominadas', check: s => s.cardsMastered.length >= 10 },
+      { id: 'b9', icon: '📅', name: 'Disciplina Pro', desc: '8 semanas marcadas', check: s => s.weeksDone.length >= 8 },
+      { id: 'b10', icon: '🏆', name: 'Listo Prácticas', desc: '20+ lecciones completas', check: s => s.completed.length >= 20 }
+    ];
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORE_KEY = 'ciberruta_pro_v2';
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const DEFAULT_STATE = {
+      xp: 0, streak: 1, lastDay: todayStr(),
+      completed: [], labsDone: [], vmDone: [], phishDone: [],
+      cardsMastered: [], weeksDone: [], speedWins: 0,
+      daily: { day: todayStr(), lessons: 0, labs: 0, cards: 0, claimed: false }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const p = JSON.parse(raw);
+        const s = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), p);
+        const today = todayStr();
+        if (s.lastDay !== today) {
+          const diff = Math.round((new Date(today + 'T00:00:00Z') - new Date(s.lastDay + 'T00:00:00Z')) / 86400000);
+          s.streak = diff === 1 ? (s.streak || 1) + 1 : 1;
+          s.lastDay = today;
+        }
+        if (!s.daily || s.daily.day !== today) {
+          s.daily = { day: today, lessons: 0, labs: 0, cards: 0, claimed: false };
+        }
+        return s;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeader();
+    }
+
+    let state = loadState();
+    let activeTab = 'roadmap';
+    let phaseFilter = 'all';
+    let searchQuery = '';
+    let labsSub = 'terminal'; // terminal | vm | phishing | speed
+    let activeLabId = 'lab1';
+    let labHistory = {};
+    let chmodLabPerm = '777';
+    let vmIdx = 0;
+    let phishIdx = 0;
+    let speed = null;
+    let toolsSub = 'cidr'; // cidr | chmod | password | crypto | headers | ports
+    let cidrInput = '192.168.10.0';
+    let cidrPrefix = 24;
+    let chmodBits = { ur: true, uw: true, ux: true, gr: true, gw: false, gx: true, or: true, ow: false, ox: true };
+    let portSearch = '';
+    let cardFilter = 'all';
+    let cardIdx = 0;
+    let cardFlipped = false;
+
+    function getRank(xp) {
+      if (xp >= 2400) return 'Máster CiberRuta';
+      if (xp >= 1500) return 'Arquitecto';
+      if (xp >= 900) return 'Especialista';
+      if (xp >= 450) return 'Defensor';
+      if (xp >= 180) return 'Analista';
+      return 'Aprendiz';
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+    function addXP(amount, reason) {
+      state.xp += amount;
+      saveState();
+      if (reason) showToast(`+${amount} XP · ${reason}`);
+    }
+    function updateHeader() {
+      document.getElementById('xp-val').textContent = state.xp;
+      document.getElementById('streak-val').textContent = state.streak;
+      const titles = { roadmap: 'CiberRuta Pro', labs: 'Laboratorios', tools: 'Herramientas', cards: 'Repaso 3D', profile: 'Plan 6 Meses' };
+      document.getElementById('header-title').textContent = titles[activeTab] || 'CiberRuta Pro';
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === activeTab;
+        btn.classList.toggle('text-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: ROADMAP (24 modules, search, daily missions)
+    // =========================================================================
+    function renderRoadmap() {
+      const main = document.getElementById('app-main');
+      const total = MODULES.length;
+      const done = state.completed.length;
+      const pct = Math.round((done / total) * 100);
+      const circ = 2 * Math.PI * 24;
+      const offset = circ - (pct / 100) * circ;
+      const nextMod = MODULES.find(m => !state.completed.includes(m.id)) || MODULES[0];
+
+      const d = state.daily;
+      const dAll = d.lessons >= 1 && d.labs >= 1 && d.cards >= 3;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m => {
+        if (phaseFilter !== 'all' && m.phase !== phaseFilter) return false;
+        if (!q) return true;
+        return (m.title + ' ' + m.subtitle + ' ' + m.concept + ' ' + m.code).toLowerCase().includes(q);
+      });
+
+      main.innerHTML = `
+        <div class="fade-in space-y-3.5">
+          <!-- Hero Card -->
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex items-center gap-3.5">
+            <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+              <svg width="64" height="64" viewBox="0 0 64 64" class="-rotate-90">
+                <circle cx="32" cy="32" r="24" fill="none" stroke-width="6" class="ring-track"></circle>
+                <circle cx="32" cy="32" r="24" fill="none" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" class="ring-fill"></circle>
+              </svg>
+              <span class="absolute text-xs font-bold tabular-nums">${pct}%</span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="text-xs font-medium text-[var(--muted-foreground)]">Rango: <strong class="text-[var(--foreground)]">${getRank(state.xp)}</strong> · Meta 6 meses</div>
+              <div class="text-base font-semibold leading-tight">${done} / ${total} módulos</div>
+              <button id="continue-btn" class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--primary)]">
+                ${done === total ? '¡Ruta completada! Repasar' : `Seguir: ${nextMod.num} ${escapeHtml(nextMod.title)}`}
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- Daily Missions -->
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold">Misiones de hoy</span>
+              ${dAll && !d.claimed
+                ? `<button id="claim-daily-btn" class="px-2.5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold pop">Reclamar +100 XP</button>`
+                : `<span class="text-xs font-semibold ${d.claimed ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">${d.claimed ? 'Completadas ✓' : 'Bonus +100 XP'}</span>`
+              }
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl p-2 ${d.lessons >= 1 ? 'soft-pill-success' : 'bg-[var(--content)]'}">
+                <div class="text-xs font-bold tabular-nums">${Math.min(d.lessons,1)}/1</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Lección</div>
+              </div>
+              <div class="rounded-xl p-2 ${d.labs >= 1 ? 'soft-pill-success' : 'bg-[var(--content)]'}">
+                <div class="text-xs font-bold tabular-nums">${Math.min(d.labs,1)}/1</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Lab/Juego</div>
+              </div>
+              <div class="rounded-xl p-2 ${d.cards >= 3 ? 'soft-pill-success' : 'bg-[var(--content)]'}">
+                <div class="text-xs font-bold tabular-nums">${Math.min(d.cards,3)}/3</div>
+                <div class="text-xs text-[var(--muted-foreground)]">Flashcards</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Search & Phase Chips -->
+          <input id="mod-search" type="search" value="${escapeHtml(searchQuery)}" placeholder="Buscar: kali, MV, subredes, nmap, wireshark, AD..."
+            class="w-full px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs outline-none text-[var(--foreground)]" />
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${PHASES.map(p => `
+              <button data-phase="${p.id}" class="phase-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                phaseFilter === p.id
+                  ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+                  : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'
+              }">${p.short}</button>
+            `).join('')}
+          </div>
+
+          <!-- Modules List -->
+          <div class="space-y-2">
+            ${filtered.length ? filtered.map(m => {
+              const isDone = state.completed.includes(m.id);
+              const isNext = !isDone && m.id === nextMod.id;
+              const ph = PHASE_MAP[m.phase];
+              return `
+                <button data-mod="${m.id}" class="mod-card w-full text-left rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 flex items-start gap-3 transition">
+                  <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-mono text-xs font-bold ${
+                    isDone ? 'soft-pill-success' : isNext ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'soft-pill-muted'
+                  }">
+                    ${isDone ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : m.num}
+                  </div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${ph.tone}">${ph.short}</span>
+                      <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${m.duration} · +${m.xp} XP</span>
+                    </div>
+                    <div class="text-sm font-semibold leading-snug text-[var(--foreground)]">${escapeHtml(m.title)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(m.subtitle)}</div>
+                  </div>
+                </button>
+              `;
+            }).join('') : `<div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 text-center text-xs text-[var(--muted-foreground)]">Sin resultados para "${escapeHtml(searchQuery)}".</div>`}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('continue-btn').onclick = () => openLesson(nextMod.id);
+      const claimBtn = document.getElementById('claim-daily-btn');
+      if (claimBtn) claimBtn.onclick = () => { state.daily.claimed = true; addXP(100, '¡Misiones del día!'); renderRoadmap(); };
+      document.getElementById('mod-search').oninput = e => { searchQuery = e.target.value; renderRoadmap(); const inp = document.getElementById('mod-search'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } };
+      document.querySelectorAll('.phase-chip').forEach(b => b.onclick = () => { phaseFilter = b.dataset.phase; renderRoadmap(); });
+      document.querySelectorAll('.mod-card').forEach(c => c.onclick = () => openLesson(c.dataset.mod));
+    }
+
+    // =========================================================================
+    // FULL-SCREEN LESSON + QUIZ MODAL
+    // =========================================================================
+    let currentLesson = null, lessonMode = 'learn', quizAnswers = {};
+    function openLesson(id) {
+      currentLesson = MODULES.find(m => m.id === id);
+      if (!currentLesson) return;
+      lessonMode = 'learn'; quizAnswers = {};
+      document.getElementById('lesson-modal').classList.remove('hidden');
+      renderLessonBody();
+    }
+    function closeLesson() {
+      document.getElementById('lesson-modal').classList.add('hidden');
+      currentLesson = null;
+      if (activeTab === 'roadmap') renderRoadmap();
+    }
+    document.getElementById('lesson-close-btn').onclick = closeLesson;
+
+    function renderLessonBody() {
+      const m = currentLesson;
+      const idx = MODULES.findIndex(x => x.id === m.id);
+      const next = MODULES[idx + 1];
+      document.getElementById('lesson-header-tier').textContent = `${m.num} · ${PHASE_MAP[m.phase].label}`;
+      document.getElementById('lesson-header-xp').textContent = `+${m.xp} XP`;
+      const isDone = state.completed.includes(m.id);
+      const body = document.getElementById('lesson-body');
+
+      const seg = `
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)]">
+          <button id="seg-learn" class="py-2 rounded-lg text-xs font-semibold ${lessonMode === 'learn' ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">Aprender</button>
+          <button id="seg-quiz" class="py-2 rounded-lg text-xs font-semibold ${lessonMode === 'quiz' ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">Quiz (${m.quiz.length})</button>
+        </div>
+      `;
+
+      if (lessonMode === 'learn') {
+        body.innerHTML = `
+          <div class="slide-up space-y-3.5">
+            <div>
+              <h2 class="text-xl font-bold tracking-tight leading-tight">${escapeHtml(m.title)}</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">${escapeHtml(m.subtitle)}</p>
+            </div>
+            ${seg}
+            <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-1.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Concepto clave</div>
+              <p class="text-sm leading-relaxed">${escapeHtml(m.concept)}</p>
+            </div>
+            <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-3.5 space-y-1">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">Analogía para recordarlo</div>
+              <p class="text-xs leading-relaxed">${escapeHtml(m.analogy)}</p>
+            </div>
+            ${m.sections.map(s => `
+              <div class="space-y-1">
+                <h3 class="text-sm font-semibold">${escapeHtml(s.h)}</h3>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(s.body)}</p>
+              </div>
+            `).join('')}
+            <div class="rounded-2xl soft-pill-warning p-3.5 space-y-1">
+              <div class="text-xs font-bold">Error típico de principiante</div>
+              <p class="text-xs leading-relaxed">${escapeHtml(m.mistake)}</p>
+            </div>
+            <div class="rounded-2xl code-surface overflow-hidden">
+              <div class="px-3.5 py-2 border-b border-[var(--border)] flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[var(--muted-foreground)] truncate">${escapeHtml(m.codeLabel)}</span>
+                <button id="copy-code-btn" class="text-xs font-semibold text-[var(--primary)] shrink-0">Copiar</button>
+              </div>
+              <pre class="p-3.5 text-xs font-mono leading-relaxed overflow-x-auto whitespace-pre-wrap">${escapeHtml(m.code)}</pre>
+            </div>
+            <button id="go-quiz-btn" class="w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">
+              ${isDone ? 'Repasar quiz de este módulo' : `Hacer quiz (${m.quiz.length} preguntas) · +${m.xp} XP`}
+            </button>
+          </div>
+        `;
+        document.getElementById('copy-code-btn').onclick = () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(m.code).catch(() => {});
+          showToast('Comandos copiados');
+        };
+        document.getElementById('go-quiz-btn').onclick = () => { lessonMode = 'quiz'; renderLessonBody(); body.scrollTop = 0; };
+      } else {
+        const allCorrect = m.quiz.every((q, i) => quizAnswers[i] === q.ans);
+        body.innerHTML = `
+          <div class="slide-up space-y-3.5">
+            <div>
+              <h2 class="text-lg font-bold tracking-tight">Quiz de dominio</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(m.title)}</p>
+            </div>
+            ${seg}
+            ${m.quiz.map((q, qi) => {
+              const picked = quizAnswers[qi];
+              const answered = picked !== undefined;
+              const isRight = picked === q.ans;
+              return `
+                <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+                  <div class="text-sm font-semibold leading-snug">${qi + 1}. ${escapeHtml(q.q)}</div>
+                  <div class="space-y-1.5">
+                    ${q.opts.map((opt, oi) => {
+                      let cls = 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)]';
+                      if (answered) {
+                        if (oi === q.ans) cls = 'soft-pill-success border-[var(--success)] font-semibold';
+                        else if (oi === picked) cls = 'soft-pill-error border-[var(--error)] shake';
+                        else cls = 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] opacity-70';
+                      }
+                      return `<button data-qi="${qi}" data-oi="${oi}" class="quiz-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs leading-snug transition ${cls}">${escapeHtml(opt)}</button>`;
+                    }).join('')}
+                  </div>
+                  ${answered ? `<div class="rounded-xl p-2.5 text-xs leading-relaxed ${isRight ? 'soft-pill-success' : 'soft-pill-warning'}"><strong>${isRight ? '¡Exacto!' : 'Tip:'}</strong> ${escapeHtml(q.exp)}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+            ${allCorrect ? `
+              <div class="rounded-2xl soft-pill-success p-4 text-center space-y-2.5 pop">
+                <div class="text-sm font-bold">${isDone ? '¡Repaso perfecto!' : `¡Módulo dominado! +${m.xp} XP`}</div>
+                <div class="grid ${next ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+                  <button id="complete-mod-btn" class="py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)]">Volver a Ruta</button>
+                  ${next ? `<button id="next-mod-btn" class="py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Siguiente →</button>` : ''}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        document.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.onclick = () => {
+            const qi = Number(btn.dataset.qi), oi = Number(btn.dataset.oi);
+            quizAnswers[qi] = oi;
+            const nowAll = m.quiz.every((qq, i) => quizAnswers[i] === qq.ans);
+            if (nowAll && !state.completed.includes(m.id)) {
+              state.completed.push(m.id);
+              state.daily.lessons += 1;
+              addXP(m.xp, `Módulo ${m.num} completado`);
+            }
+            renderLessonBody();
+          };
+        });
+        const doneBtn = document.getElementById('complete-mod-btn');
+        if (doneBtn) doneBtn.onclick = closeLesson;
+        const nextBtn = document.getElementById('next-mod-btn');
+        if (nextBtn && next) nextBtn.onclick = () => openLesson(next.id);
+      }
+      document.getElementById('seg-learn').onclick = () => { lessonMode = 'learn'; renderLessonBody(); };
+      document.getElementById('seg-quiz').onclick = () => { lessonMode = 'quiz'; renderLessonBody(); };
+    }
+
+    // =========================================================================
+    // TAB 2: LABS (Terminal 8 CTF, VM Network Sim, Phishing 6, Speed-Quiz)
+    // =========================================================================
+    function getLabHist(id) {
+      if (!labHistory[id]) {
+        const l = TERM_LABS.find(x => x.id === id);
+        labHistory[id] = [
+          { t: 'sys', text: `kali@ciberruta-mv:~/lab (${l.tag})` },
+          { t: 'sys', text: 'Escribe "help" para ver los comandos disponibles.' }
+        ];
+      }
+      return labHistory[id];
+    }
+
+    function runTermCmd(raw) {
+      const cmd = raw.trim();
+      if (!cmd) return;
+      const lab = TERM_LABS.find(x => x.id === activeLabId);
+      const hist = getLabHist(activeLabId);
+      hist.push({ t: 'cmd', text: `kali$ ${cmd}` });
+      const parts = cmd.split(/\s+/);
+      const op = parts[0].toLowerCase();
+      const rest = cmd.slice(op.length).trim();
+
+      const markDone = () => {
+        if (!state.labsDone.includes(lab.id)) {
+          state.labsDone.push(lab.id);
+          state.daily.labs += 1;
+          addXP(lab.xp, `Misión: ${lab.title}`);
+        }
+        hist.push({ t: 'ok', text: `✓ BANDERA VALIDADA: ${lab.flag}` });
+      };
+
+      if (op === 'clear') labHistory[activeLabId] = [];
+      else if (op === 'help') hist.push({ t: 'out', text: 'Comandos: help, ls, ls -la, cat <archivo>, grep <patrón> <archivo>, decode <b64>, chmod <modo> <archivo>, ip a, dig <dom> TXT, nmap -sV <ip>, sudo -l, find / -perm -4000, file <archivo>, strings <archivo>, whoami, pwd, hint, submit <FLAG>, clear' });
+      else if (op === 'hint') hist.push({ t: 'out', text: `Pista: ${lab.hint}` });
+      else if (op === 'whoami') hist.push({ t: 'out', text: 'kali' });
+      else if (op === 'pwd') hist.push({ t: 'out', text: '/home/kali/lab' });
+      else if (op === 'ip') hist.push({ t: 'out', text: 'lo   UP 127.0.0.1/8\neth0 UP 10.10.20.99/24 (Host-Only Lab)\neth1 UP 10.0.2.15/24 (NAT)' });
+      else if (op === 'ls') {
+        const names = Object.keys(lab.files);
+        if (rest.includes('-l')) {
+          hist.push({ t: 'out', text: names.map(n => n === 'id_ed25519' ? `${chmodLabPerm === '600' ? '-rw-------' : '-rwxrwxrwx'} 1 kali kali 411 Dec 22 ${n}` : `-rw-r--r-- 1 kali kali ${(lab.files[n]||'').length} Dec 22 ${n}`).join('\n') });
+        } else hist.push({ t: 'out', text: names.join('   ') });
+      }
+      else if (op === 'cat') {
+        const c = lab.files[rest];
+        hist.push({ t: c ? 'out' : 'err', text: c || `cat: ${rest}: No existe` });
+      }
+      else if (op === 'grep') {
+        const term = parts[1], file = parts[2];
+        if (!term || !file || !lab.files[file]) hist.push({ t: 'err', text: 'Uso: grep <patrón> <archivo>' });
+        else {
+          const hits = lab.files[file].split('\n').filter(l => l.toLowerCase().includes(term.toLowerCase()));
+          hist.push({ t: 'out', text: hits.length ? hits.join('\n') : '(sin coincidencias)' });
+        }
+      }
+      else if (op === 'decode') {
+        try {
+          const dec = atob(rest);
+          hist.push({ t: 'out', text: `Base64 → ${dec}` });
+          if (dec.trim() === lab.flag) markDone();
+        } catch (e) { hist.push({ t: 'err', text: 'Base64 inválido.' }); }
+      }
+      else if (op === 'chmod') {
+        if (lab.id === 'lab2' && parts[1] === '600' && parts[2] === 'id_ed25519') {
+          chmodLabPerm = '600'; hist.push({ t: 'out', text: 'Actualizado: -rw------- id_ed25519' }); markDone();
+        } else hist.push({ t: 'err', text: 'Sugerencia: para llave SSH usa chmod 600 id_ed25519' });
+      }
+      else if (op === 'dig') {
+        if (lab.id === 'lab4' && rest.toLowerCase().includes('corp.lab')) {
+          hist.push({ t: 'out', text: `;; ANSWER SECTION:\ncorp.lab. 300 IN TXT "${lab.flag}"` }); markDone();
+        } else hist.push({ t: 'out', text: 'En Misión 4 prueba: dig corp.lab TXT' });
+      }
+      else if (op === 'nmap') {
+        if (lab.id === 'lab5' && rest.includes('10.10.20.4')) {
+          hist.push({ t: 'out', text: `PORT    STATE SERVICE VERSION\n22/tcp  open  ssh     OpenSSH 9.6\n23/tcp  open  telnet  Linux telnetd\n443/tcp open  https   nginx 1.26\nBanner 23/tcp: ${lab.flag}` }); markDone();
+        } else hist.push({ t: 'out', text: 'En Misión 5 prueba: nmap -sV 10.10.20.4' });
+      }
+      else if (op === 'sudo') {
+        hist.push({ t: 'out', text: lab.id === 'lab6' ? 'Matching Defaults...\n(ALL) NOPASSWD: /usr/bin/vim  <-- ¡RIESGO SUID/SUDO!' : '(sin entradas especiales en este reto)' });
+      }
+      else if (op === 'find') {
+        if (lab.id === 'lab6' && rest.includes('4000')) {
+          hist.push({ t: 'out', text: `/usr/bin/passwd\n/usr/bin/sudo\n/usr/bin/vim   <-- ¡SUID peligroso! ${lab.flag}` }); markDone();
+        } else hist.push({ t: 'out', text: 'Prueba: find / -perm -4000' });
+      }
+      else if (op === 'file') {
+        hist.push({ t: 'out', text: rest === 'muestra.bin' ? 'muestra.bin: ELF 64-bit LSB executable, stripped (alta entropía 7.8)' : `file: ${rest}: no encontrado` });
+      }
+      else if (op === 'strings') {
+        if (lab.id === 'lab8' && rest === 'muestra.bin') {
+          hist.push({ t: 'out', text: `/lib64/ld-linux-x86-64.so.2\nhttp://update-node.xyz/beacon\npowershell -enc ...\n${lab.flag}` }); markDone();
+        } else hist.push({ t: 'out', text: 'En Misión 8 prueba: strings muestra.bin' });
+      }
+      else if (op === 'submit') {
+        if (rest.trim() === lab.flag) markDone();
+        else hist.push({ t: 'err', text: 'Bandera incorrecta. Escribe "hint".' });
+      }
+      else hist.push({ t: 'err', text: `Comando no encontrado: "${op}". Escribe "help".` });
+
+      renderLabs();
+      const log = document.getElementById('term-log');
+      if (log) log.scrollTop = log.scrollHeight;
+    }
+
+    function startSpeedQuiz() {
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach(q => pool.push({ q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, mod: m.num + ' ' + m.title })));
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      speed = { questions: pool.slice(0, 6), i: 0, lives: 3, combo: 0, score: 0, picked: null, finished: false };
+      renderLabs();
+    }
+
+    function renderLabs() {
+      const main = document.getElementById('app-main');
+      const tabs = [
+        ['terminal', `Kali (${state.labsDone.length}/${TERM_LABS.length})`],
+        ['vm', `MVs (${state.vmDone.length}/${VM_SCENARIOS.length})`],
+        ['phishing', `Phish (${state.phishDone.length}/${PHISHING_CASES.length})`],
+        ['speed', '⚡ Duelo']
+      ];
+      const seg = `
+        <div class="grid grid-cols-4 p-1 rounded-xl bg-[var(--content)] border border-[var(--border)] gap-1">
+          ${tabs.map(([id, lbl]) => `
+            <button data-lsub="${id}" class="lsub-btn py-2 rounded-lg text-xs font-semibold truncate ${labsSub === id ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)]'}">${lbl}</button>
+          `).join('')}
+        </div>
+      `;
+
+      let content = '';
+      if (labsSub === 'terminal') {
+        const lab = TERM_LABS.find(x => x.id === activeLabId);
+        const hist = getLabHist(activeLabId);
+        const done = state.labsDone.includes(lab.id);
+        content = `
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${TERM_LABS.map((l, i) => `
+              <button data-lab="${l.id}" class="lab-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border ${
+                activeLabId === l.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent'
+                : state.labsDone.includes(l.id) ? 'soft-pill-success border-transparent' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'
+              }">${i + 1}. ${l.tag}${state.labsDone.includes(l.id) ? ' ✓' : ''}</button>
+            `).join('')}
+          </div>
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-semibold">${escapeHtml(lab.title)}</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-semibold ${done ? 'soft-pill-success' : 'soft-pill-primary'}">${done ? 'Resuelto' : `+${lab.xp} XP`}</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(lab.brief)}</p>
+          </section>
+          <section class="rounded-2xl term-surface overflow-hidden">
+            <div class="px-3.5 py-2 border-b border-[var(--border)] flex items-center justify-between">
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">kali@ciberruta-mv:~/lab</span>
+              <button id="term-hint-btn" class="text-xs font-semibold text-[var(--primary)]">Pista</button>
+            </div>
+            <div id="term-log" class="p-3.5 h-52 overflow-y-auto font-mono text-xs space-y-1.5 leading-relaxed">
+              ${hist.map(line => {
+                let c = 'text-[var(--foreground)]';
+                if (line.t === 'sys') c = 'text-[var(--muted-foreground)]';
+                if (line.t === 'cmd') c = 'text-[var(--primary)] font-semibold';
+                if (line.t === 'err') c = 'text-[var(--error)]';
+                if (line.t === 'ok') c = 'text-[var(--success)] font-semibold';
+                return `<div class="${c} whitespace-pre-wrap break-words">${escapeHtml(line.text)}</div>`;
+              }).join('')}
+            </div>
+            <form id="term-form" class="p-2 border-t border-[var(--border)] flex items-center gap-2 bg-[var(--card)]">
+              <span class="font-mono text-xs font-bold text-[var(--primary)] pl-1">$</span>
+              <input id="term-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Comando (ej. help)"
+                class="flex-1 bg-transparent text-xs font-mono outline-none py-1.5 text-[var(--foreground)]" />
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold shrink-0">Ir</button>
+            </form>
+          </section>
+          <div class="flex flex-wrap gap-1.5">
+            ${lab.quick.map(q => `<button data-qcmd="${escapeHtml(q)}" class="quick-cmd px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-mono">${escapeHtml(q.length > 26 ? q.slice(0,24)+'…' : q)}</button>`).join('')}
+          </div>
+        `;
+      } else if (labsSub === 'vm') {
+        const sc = VM_SCENARIOS[vmIdx];
+        const ans = (window.__vmAns || {})[sc.id];
+        const ok = ans === sc.best;
+        content = `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>Escenario MV ${vmIdx + 1} / ${VM_SCENARIOS.length}</span>
+              <span class="soft-pill-primary px-2 py-0.5 rounded-md font-semibold">VirtualBox / VMware / UTM</span>
+            </div>
+            <h2 class="text-sm font-bold leading-snug">${escapeHtml(sc.title)}</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(sc.desc)}</p>
+            <!-- Simple Visual Topology -->
+            <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3 flex items-center justify-between text-xs font-mono">
+              <div class="text-center"><div class="font-bold">Tu PC</div><div class="text-[var(--muted-foreground)]">Host</div></div>
+              <div class="text-[var(--primary)] font-bold">⇄ [ ${ans ? 'Elegido' : '¿Modo?'} ] ⇄</div>
+              <div class="text-center"><div class="font-bold">Kali / Lab</div><div class="text-[var(--muted-foreground)]">MV</div></div>
+            </div>
+            <div class="space-y-2">
+              ${sc.opts.map(o => {
+                let cls = 'bg-[var(--content)] border-[var(--border)]';
+                if (ans) {
+                  if (o === sc.best) cls = 'soft-pill-success border-[var(--success)] font-semibold';
+                  else if (o === ans) cls = 'soft-pill-error border-[var(--error)] shake';
+                  else cls = 'bg-[var(--content)] border-[var(--border)] opacity-65';
+                }
+                return `<button data-vmopt="${escapeHtml(o)}" class="vm-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}">${escapeHtml(o)}</button>`;
+              }).join('')}
+            </div>
+            ${ans ? `
+              <div class="rounded-xl p-3 text-xs leading-relaxed ${ok ? 'soft-pill-success' : 'soft-pill-warning'}">
+                <strong>${ok ? '¡Configuración segura!' : 'Mejor opción:'}</strong> ${escapeHtml(sc.exp)}
+              </div>
+              <button id="vm-next" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Siguiente escenario →</button>
+            ` : ''}
+          </section>
+        `;
+      } else if (labsSub === 'phishing') {
+        const c = PHISHING_CASES[phishIdx];
+        const guess = (window.__phishAns || {})[c.id];
+        const answered = guess !== undefined;
+        const ok = answered && guess === c.isPhishing;
+        content = `
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Caso ${phishIdx + 1} / ${PHISHING_CASES.length}</span><span>${escapeHtml(c.kind)}</span>
+          </div>
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <div class="space-y-1 pb-2.5 border-b border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">De: <strong class="text-[var(--foreground)] break-all">${escapeHtml(c.sender)}</strong></div>
+              ${c.subject ? `<div class="text-sm font-semibold">${escapeHtml(c.subject)}</div>` : ''}
+            </div>
+            <p class="text-sm leading-relaxed break-words">${escapeHtml(c.body)}</p>
+          </section>
+          ${!answered ? `
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="btn-legit" class="py-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold text-[var(--success)]">Legítimo</button>
+              <button id="btn-phish" class="py-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold text-[var(--error)]">Es Phishing</button>
+            </div>
+          ` : `
+            <div class="rounded-2xl p-4 space-y-2 ${ok ? 'soft-pill-success' : 'soft-pill-warning'}">
+              <div class="text-sm font-bold">${ok ? '¡Buen ojo!' : 'Ojo con esto'} · ${c.isPhishing ? 'PHISHING' : 'LEGÍTIMO'}</div>
+              <p class="text-xs leading-relaxed">${escapeHtml(c.exp)}</p>
+              <ul class="text-xs list-disc pl-4 space-y-0.5">${c.flags.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+            </div>
+            <button id="phish-next" class="w-full py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">Siguiente caso →</button>
+          `}
+        `;
+      } else {
+        if (!speed) {
+          content = `
+            <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 text-center space-y-3">
+              <div class="text-3xl">⚡</div>
+              <h2 class="text-lg font-bold">Duelo Rápido de Ciberseguridad</h2>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">6 preguntas mezcladas de los 6 meses. Tienes 3 vidas ❤️ y cada acierto seguido multiplica tu combo de XP.</p>
+              <button id="speed-start" class="w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">¡Iniciar duelo!</button>
+            </section>
+          `;
+        } else if (speed.finished) {
+          const won = speed.lives > 0;
+          content = `
+            <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 text-center space-y-3 pop">
+              <div class="text-3xl">${won ? '🏆' : '💪'}</div>
+              <h2 class="text-lg font-bold">${won ? '¡Duelo superado!' : 'Buen intento'}</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Puntaje: <strong class="text-[var(--foreground)]">${speed.score} pts</strong> · Vidas restantes: ${'❤️'.repeat(Math.max(0, speed.lives)) || '0'}</p>
+              <button id="speed-start" class="w-full py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">Jugar otra ronda</button>
+            </section>
+          `;
+        } else {
+          const q = speed.questions[speed.i];
+          const picked = speed.picked;
+          const ans = picked !== null;
+          const ok = picked === q.ans;
+          content = `
+            <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span>${'❤️'.repeat(speed.lives)}${'🤍'.repeat(3 - speed.lives)}</span>
+                <span class="soft-pill-primary px-2 py-0.5 rounded-full tabular-nums">Combo x${Math.max(1, speed.combo)} · ${speed.i + 1}/${speed.questions.length}</span>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(q.mod)}</div>
+              <div class="text-sm font-semibold leading-snug">${escapeHtml(q.q)}</div>
+              <div class="space-y-1.5">
+                ${q.opts.map((opt, oi) => {
+                  let cls = 'bg-[var(--content)] border-[var(--border)]';
+                  if (ans) {
+                    if (oi === q.ans) cls = 'soft-pill-success border-[var(--success)] font-semibold';
+                    else if (oi === picked) cls = 'soft-pill-error border-[var(--error)] shake';
+                    else cls = 'bg-[var(--content)] border-[var(--border)] opacity-65';
+                  }
+                  return `<button data-soi="${oi}" class="speed-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}">${escapeHtml(opt)}</button>`;
+                }).join('')}
+              </div>
+              ${ans ? `
+                <div class="rounded-xl p-2.5 text-xs ${ok ? 'soft-pill-success' : 'soft-pill-warning'}">${escapeHtml(q.exp)}</div>
+                <button id="speed-next" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Continuar →</button>
+              ` : ''}
+            </section>
+          `;
+        }
+      }
+
+      main.innerHTML = `<div class="fade-in space-y-3">${seg}${content}</div>`;
+      document.querySelectorAll('.lsub-btn').forEach(b => b.onclick = () => { labsSub = b.dataset.lsub; renderLabs(); });
+
+      if (labsSub === 'terminal') {
+        document.getElementById('term-form').onsubmit = e => { e.preventDefault(); runTermCmd(document.getElementById('term-input').value); };
+        document.getElementById('term-hint-btn').onclick = () => runTermCmd('hint');
+        document.querySelectorAll('.lab-chip').forEach(b => b.onclick = () => { activeLabId = b.dataset.lab; renderLabs(); });
+        document.querySelectorAll('.quick-cmd').forEach(b => b.onclick = () => runTermCmd(b.dataset.qcmd));
+      } else if (labsSub === 'vm') {
+        document.querySelectorAll('.vm-opt').forEach(b => b.onclick = () => {
+          const sc = VM_SCENARIOS[vmIdx];
+          window.__vmAns = window.__vmAns || {};
+          if (window.__vmAns[sc.id]) return;
+          const pick = b.dataset.vmopt;
+          window.__vmAns[sc.id] = pick;
+          if (!state.vmDone.includes(sc.id)) {
+            state.vmDone.push(sc.id);
+            state.daily.labs += 1;
+            addXP(pick === sc.best ? 45 : 15, pick === sc.best ? 'Red MV correcta' : 'Escenario revisado');
+          }
+          renderLabs();
+        });
+        const vn = document.getElementById('vm-next');
+        if (vn) vn.onclick = () => { vmIdx = (vmIdx + 1) % VM_SCENARIOS.length; renderLabs(); };
+      } else if (labsSub === 'phishing') {
+        const answer = (val) => {
+          const c = PHISHING_CASES[phishIdx];
+          window.__phishAns = window.__phishAns || {};
+          window.__phishAns[c.id] = val;
+          if (!state.phishDone.includes(c.id)) {
+            state.phishDone.push(c.id);
+            state.daily.labs += 1;
+            addXP(val === c.isPhishing ? 40 : 15, val === c.isPhishing ? 'Phishing detectado' : 'Caso revisado');
+          }
+          renderLabs();
+        };
+        const bl = document.getElementById('btn-legit'), bp = document.getElementById('btn-phish'), bn = document.getElementById('phish-next');
+        if (bl) bl.onclick = () => answer(false);
+        if (bp) bp.onclick = () => answer(true);
+        if (bn) bn.onclick = () => { phishIdx = (phishIdx + 1) % PHISHING_CASES.length; renderLabs(); };
+      } else {
+        const st = document.getElementById('speed-start');
+        if (st) st.onclick = startSpeedQuiz;
+        document.querySelectorAll('.speed-opt').forEach(b => b.onclick = () => {
+          if (speed.picked !== null) return;
+          const oi = Number(b.dataset.soi);
+          speed.picked = oi;
+          const q = speed.questions[speed.i];
+          if (oi === q.ans) { speed.combo += 1; speed.score += 20 * speed.combo; }
+          else { speed.combo = 0; speed.lives -= 1; }
+          renderLabs();
+        });
+        const sn = document.getElementById('speed-next');
+        if (sn) sn.onclick = () => {
+          if (speed.lives <= 0 || speed.i + 1 >= speed.questions.length) {
+            speed.finished = true;
+            state.daily.labs += 1;
+            if (speed.lives > 0) { state.speedWins = (state.speedWins || 0) + 1; addXP(80, '¡Duelo ganado!'); }
+            else addXP(20, 'Práctica rápida');
+          } else { speed.i += 1; speed.picked = null; }
+          renderLabs();
+        };
+      }
+    }
+
+    // =========================================================================
+    // TAB 3: TOOLS (CIDR Calc, chmod Builder, Passwords, Crypto, Headers, Ports)
+    // =========================================================================
+    function ipToInt(ip) {
+      const p = ip.trim().split('.').map(Number);
+      if (p.length !== 4 || p.some(n => isNaN(n) || n < 0 || n > 255)) return null;
+      return ((p[0] << 24) >>> 0) + (p[1] << 16) + (p[2] << 8) + p[3];
+    }
+    function intToIp(n) { return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.'); }
+    function calcCidr(ipStr, prefix) {
+      const ip = ipToInt(ipStr);
+      if (ip === null) return null;
+      const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+      const net = (ip & mask) >>> 0;
+      const bcast = (net | (~mask >>> 0)) >>> 0;
+      const total = Math.pow(2, 32 - prefix);
+      const usable = prefix >= 31 ? total : Math.max(0, total - 2);
+      const first = prefix >= 31 ? net : net + 1;
+      const last = prefix >= 31 ? bcast : bcast - 1;
+      const o1 = (ip >>> 24) & 255, o2 = (ip >>> 16) & 255;
+      const isPriv = o1 === 10 || (o1 === 172 && o2 >= 16 && o2 <= 31) || (o1 === 192 && o2 === 168);
+      return { mask: intToIp(mask), net: intToIp(net), bcast: intToIp(bcast), first: intToIp(first), last: intToIp(last), usable, kind: isPriv ? 'Privada (RFC 1918)' : (o1 === 127 ? 'Loopback' : 'Pública / Otra') };
+    }
+
+    function analyzePassword(pwd) {
+      let pool = 0;
+      if (/[a-z]/.test(pwd)) pool += 26;
+      if (/[A-Z]/.test(pwd)) pool += 26;
+      if (/[0-9]/.test(pwd)) pool += 10;
+      if (/[^A-Za-z0-9]/.test(pwd)) pool += 32;
+      const entropy = pwd.length && pool ? Math.round(pwd.length * Math.log2(pool)) : 0;
+      const secs = entropy ? Math.pow(2, entropy - 1) / 1e10 : 0;
+      let t = 'Instantáneo';
+      if (secs > 3.15e10) t = 'Siglos'; else if (secs > 3.15e7) t = `${Math.round(secs / 3.15e7)} años`;
+      else if (secs > 86400) t = `${Math.round(secs / 86400)} días`; else if (secs > 3600) t = `${Math.round(secs / 3600)} h`;
+      else if (secs > 60) t = `${Math.round(secs / 60)} min`; else if (secs > 1) t = `${Math.round(secs)} s`;
+      let label = 'Sin texto', pct = 0, tone = 'soft-pill-muted';
+      if (pwd.length && entropy < 40) { label = 'Muy débil'; pct = 20; tone = 'soft-pill-error'; }
+      else if (entropy >= 40 && entropy < 60) { label = 'Débil'; pct = 42; tone = 'soft-pill-warning'; }
+      else if (entropy >= 60 && entropy < 80) { label = 'Buena'; pct = 72; tone = 'soft-pill-primary'; }
+      else if (entropy >= 80) { label = 'Muy fuerte'; pct = 100; tone = 'soft-pill-success'; }
+      return { entropy, t, label, pct, tone };
+    }
+
+    function renderTools() {
+      const main = document.getElementById('app-main');
+      const items = [
+        ['cidr', 'CIDR'], ['chmod', 'chmod'], ['password', 'Claves'],
+        ['crypto', 'SHA/B64'], ['headers', 'HTTP'], ['ports', 'Puertos']
+      ];
+      const seg = `
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          ${items.map(([id, lbl]) => `
+            <button data-tsub="${id}" class="tsub-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border ${
+              toolsSub === id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'
+            }">${lbl}</button>
+          `).join('')}
+        </div>
+      `;
+
+      let content = '';
+      if (toolsSub === 'cidr') {
+        const res = calcCidr(cidrInput, cidrPrefix);
+        content = `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <div>
+              <h2 class="text-sm font-semibold">Calculadora de Subredes IPv4 (CIDR)</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Ideal para practicar Redes (Mes 2) y definir alcances en Nmap.</p>
+            </div>
+            <div class="flex gap-2 items-center">
+              <input id="cidr-ip" type="text" value="${escapeHtml(cidrInput)}" class="flex-1 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono outline-none text-[var(--foreground)]" />
+              <span class="font-mono text-sm font-bold text-[var(--primary)]">/${cidrPrefix}</span>
+            </div>
+            <input id="cidr-range" type="range" min="8" max="30" value="${cidrPrefix}" class="w-full" />
+            ${res ? `
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="rounded-xl bg-[var(--content)] p-2.5"><div class="text-[var(--muted-foreground)]">Red</div><div class="font-mono font-semibold">${res.net}</div></div>
+                <div class="rounded-xl bg-[var(--content)] p-2.5"><div class="text-[var(--muted-foreground)]">Broadcast</div><div class="font-mono font-semibold">${res.bcast}</div></div>
+                <div class="rounded-xl bg-[var(--content)] p-2.5"><div class="text-[var(--muted-foreground)]">Máscara</div><div class="font-mono font-semibold">${res.mask}</div></div>
+                <div class="rounded-xl bg-[var(--content)] p-2.5"><div class="text-[var(--muted-foreground)]">Hosts útiles</div><div class="font-mono font-semibold tabular-nums">${res.usable.toLocaleString('es-MX')}</div></div>
+              </div>
+              <div class="rounded-xl bg-[var(--content)] p-2.5 text-xs flex justify-between items-center gap-2">
+                <span class="text-[var(--muted-foreground)]">Rango útil</span>
+                <span class="font-mono font-semibold">${res.first} — ${res.last}</span>
+              </div>
+              <div class="text-xs font-semibold text-[var(--primary)]">${res.kind}</div>
+            ` : `<div class="text-xs text-[var(--error)]">Ingresa una IPv4 válida (ej. 10.10.20.0).</div>`}
+          </section>
+        `;
+      } else if (toolsSub === 'chmod') {
+        const b = chmodBits;
+        const u = (b.ur?4:0)+(b.uw?2:0)+(b.ux?1:0);
+        const g = (b.gr?4:0)+(b.gw?2:0)+(b.gx?1:0);
+        const o = (b.or?4:0)+(b.ow?2:0)+(b.ox?1:0);
+        const octal = `${u}${g}${o}`;
+        const sym = `-${b.ur?'r':'-'}${b.uw?'w':'-'}${b.ux?'x':'-'}${b.gr?'r':'-'}${b.gw?'w':'-'}${b.gx?'x':'-'}${b.or?'r':'-'}${b.ow?'w':'-'}${b.ox?'x':'-'}`;
+        const risky = b.ow || octal === '777';
+        content = `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold">Constructor Visual chmod</h2>
+              <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold ${risky ? 'soft-pill-error' : 'soft-pill-success'}">${octal}</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-xs text-center font-medium">
+              <div></div><div class="text-[var(--muted-foreground)]">r (4)</div><div class="text-[var(--muted-foreground)]">w (2)</div><div class="text-[var(--muted-foreground)]">x (1)</div>
+              ${[['Dueño','u'],['Grupo','g'],['Otros','o']].map(([lbl,p]) => `
+                <div class="text-left font-semibold self-center">${lbl}</div>
+                ${['r','w','x'].map(k => `
+                  <button data-cb="${p+k}" class="cb-btn py-2 rounded-lg border text-xs font-mono font-bold ${b[p+k] ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]'}">${b[p+k] ? k.toUpperCase() : '-'}</button>
+                `).join('')}
+              `).join('')}
+            </div>
+            <div class="rounded-xl code-surface p-3 flex items-center justify-between gap-2">
+              <div class="font-mono text-xs"><div>chmod ${octal} archivo</div><div class="text-[var(--muted-foreground)]">${sym}</div></div>
+              <button id="chmod-copy" class="text-xs font-semibold text-[var(--primary)]">Copiar</button>
+            </div>
+            ${risky ? `<div class="rounded-xl soft-pill-error p-2.5 text-xs">¡Riesgo! Dar escritura a "Otros" permite que cualquier usuario del sistema modifique el archivo.</div>` : `<div class="rounded-xl soft-pill-success p-2.5 text-xs">Sin permiso de escritura global para terceros.</div>`}
+            <div class="flex gap-1.5 flex-wrap">
+              ${[['600','SSH privada'],['644','Archivo web'],['750','Script interno'],['777','Peligroso']].map(([v,t]) => `<button data-cp="${v}" class="cp-btn px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-mono">${v} · ${t}</button>`).join('')}
+            </div>
+          </section>
+        `;
+      } else if (toolsSub === 'password') {
+        const val = window.__pwdVal || '';
+        const a = analyzePassword(val);
+        content = `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Evaluador de Entropía (100% local)</h2>
+            <input id="pwd-input" type="text" value="${escapeHtml(val)}" placeholder="Escribe una frase de paso..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm font-mono outline-none text-[var(--foreground)]" />
+            <div class="flex items-center justify-between text-xs">
+              <span id="pwd-lbl" class="px-2 py-0.5 rounded-md font-semibold ${a.tone}">${a.label}</span>
+              <span id="pwd-bits" class="font-mono font-semibold tabular-nums">${a.entropy} bits · ${a.t}</span>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden"><div id="pwd-bar" class="h-full rounded-full transition-all" style="width:${a.pct}%;background:var(--primary);"></div></div>
+            <button id="pwd-gen" class="w-full py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--primary)]">Generar frase segura</button>
+          </section>
+        `;
+      } else if (toolsSub === 'crypto') {
+        content = `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Codificador y Hash SHA-256 Real</h2>
+            <textarea id="crypto-in" rows="3" class="w-full p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono outline-none text-[var(--foreground)]">${escapeHtml(window.__cryptoIn || 'CiberRuta Pro')}</textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button data-cop="b64e" class="cop-btn py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold">Base64 Encode</button>
+              <button data-cop="b64d" class="cop-btn py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold">Base64 Decode</button>
+              <button data-cop="hex" class="cop-btn py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold">Texto → Hex</button>
+              <button data-cop="sha" class="cop-btn py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">SHA-256</button>
+            </div>
+            <div class="rounded-xl code-surface p-3 space-y-1">
+              <div class="flex justify-between"><span id="crypto-lbl" class="text-xs text-[var(--muted-foreground)]">Salida</span><button id="crypto-copy" class="text-xs font-semibold text-[var(--primary)]">Copiar</button></div>
+              <div id="crypto-out" class="text-xs font-mono break-all min-h-[28px]">—</div>
+            </div>
+          </section>
+        `;
+      } else if (toolsSub === 'headers') {
+        const weak = 'Server: Apache/2.4.41\nX-Powered-By: PHP/7.4';
+        const strong = 'Strict-Transport-Security: max-age=31536000\nContent-Security-Policy: default-src \'self\'\nX-Content-Type-Options: nosniff\nX-Frame-Options: DENY\nReferrer-Policy: strict-origin-when-cross-origin';
+        const cur = window.__hdrVal !== undefined ? window.__hdrVal : weak;
+        const checks = [
+          ['strict-transport-security', 'HSTS', 'Fuerza HTTPS'],
+          ['content-security-policy', 'CSP', 'Mitiga XSS'],
+          ['x-content-type-options', 'X-Content-Type-Options', 'nosniff'],
+          ['x-frame-options', 'X-Frame-Options', 'Anti-Clickjacking'],
+          ['referrer-policy', 'Referrer-Policy', 'Privacidad URL']
+        ];
+        const lower = cur.toLowerCase();
+        const found = checks.filter(([k]) => lower.includes(k)).length;
+        const grades = ['F','D','C','B','A','A+'];
+        content = `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold">Auditor HTTP</h2>
+              <span class="px-2 py-0.5 rounded-lg text-xs font-bold ${found >= 4 ? 'soft-pill-success' : found >= 2 ? 'soft-pill-warning' : 'soft-pill-error'}">Nota ${grades[found]}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="hdr-weak" class="py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs">Débil</button>
+              <button id="hdr-strong" class="py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs">Seguro</button>
+            </div>
+            <textarea id="hdr-in" rows="4" class="w-full p-3 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-mono outline-none text-[var(--foreground)]">${escapeHtml(cur)}</textarea>
+            <div class="space-y-1">
+              ${checks.map(([k,n,tip]) => `<div class="flex justify-between text-xs py-1 border-b border-[var(--border)] last:border-b-0"><span>${lower.includes(k)?'✓':'✕'} ${n}</span><span class="text-[var(--muted-foreground)]">${lower.includes(k)?'OK':tip}</span></div>`).join('')}
+            </div>
+          </section>
+        `;
+      } else {
+        const pq = portSearch.trim().toLowerCase();
+        const list = PORTS_DB.filter(p => !pq || (p.port + ' ' + p.name + ' ' + p.note).toLowerCase().includes(pq));
+        content = `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Guía Rápida: Puertos y Modelo OSI</h2>
+            <input id="port-search" type="search" value="${escapeHtml(portSearch)}" placeholder="Filtrar: 22, smb, dns, rdp..."
+              class="w-full px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs outline-none text-[var(--foreground)]" />
+            <div class="space-y-2">
+              ${list.map(p => `
+                <div class="rounded-xl bg-[var(--content)] p-3 space-y-0.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-mono font-bold text-[var(--primary)]">${p.port}/${p.proto} · ${p.name}</span>
+                    <span class="text-[var(--muted-foreground)]">OSI C${p.layer}</span>
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.note}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      main.innerHTML = `<div class="fade-in space-y-3.5">${seg}${content}</div>`;
+      document.querySelectorAll('.tsub-btn').forEach(b => b.onclick = () => { toolsSub = b.dataset.tsub; renderTools(); });
+
+      if (toolsSub === 'cidr') {
+        document.getElementById('cidr-ip').oninput = e => { cidrInput = e.target.value; renderTools(); const i = document.getElementById('cidr-ip'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } };
+        document.getElementById('cidr-range').oninput = e => { cidrPrefix = Number(e.target.value); renderTools(); };
+      } else if (toolsSub === 'chmod') {
+        document.querySelectorAll('.cb-btn').forEach(btn => btn.onclick = () => { chmodBits[btn.dataset.cb] = !chmodBits[btn.dataset.cb]; renderTools(); });
+        document.querySelectorAll('.cp-btn').forEach(btn => btn.onclick = () => {
+          const d = btn.dataset.cp.split('').map(Number);
+          ['u','g','o'].forEach((p, idx) => { chmodBits[p+'r'] = !!(d[idx]&4); chmodBits[p+'w'] = !!(d[idx]&2); chmodBits[p+'x'] = !!(d[idx]&1); });
+          renderTools();
+        });
+        document.getElementById('chmod-copy').onclick = () => {
+          const b = chmodBits;
+          const oct = `${(b.ur?4:0)+(b.uw?2:0)+(b.ux?1:0)}${(b.gr?4:0)+(b.gw?2:0)+(b.gx?1:0)}${(b.or?4:0)+(b.ow?2:0)+(b.ox?1:0)}`;
+          if (navigator.clipboard) navigator.clipboard.writeText(`chmod ${oct} archivo`).catch(() => {});
+          showToast(`Copiado: chmod ${oct} archivo`);
+        };
+      } else if (toolsSub === 'password') {
+        const inp = document.getElementById('pwd-input');
+        inp.oninput = () => {
+          window.__pwdVal = inp.value;
+          const r = analyzePassword(inp.value);
+          const lbl = document.getElementById('pwd-lbl');
+          lbl.textContent = r.label; lbl.className = `px-2 py-0.5 rounded-md font-semibold ${r.tone}`;
+          document.getElementById('pwd-bits').textContent = `${r.entropy} bits · ${r.t}`;
+          document.getElementById('pwd-bar').style.width = `${r.pct}%`;
+        };
+        document.getElementById('pwd-gen').onclick = () => {
+          const w = ['Nube','Escudo','Cifra','Pulso','Torre','Ruta','Faro','Nodo','Kernel','Delta'];
+          const p = () => w[Math.floor(Math.random()*w.length)];
+          inp.value = `${p()}-${p()}#${p()}${Math.floor(10+Math.random()*89)}!`;
+          inp.oninput();
+        };
+      } else if (toolsSub === 'crypto') {
+        const runOp = async op => {
+          const v = document.getElementById('crypto-in').value; window.__cryptoIn = v;
+          const out = document.getElementById('crypto-out'), lbl = document.getElementById('crypto-lbl');
+          if (op === 'b64e') { lbl.textContent = 'Base64'; try { out.textContent = btoa(unescape(encodeURIComponent(v))); } catch (e) { out.textContent = 'Error'; } }
+          else if (op === 'b64d') { lbl.textContent = 'Base64 decode'; try { out.textContent = decodeURIComponent(escape(atob(v.trim()))); } catch (e) { out.textContent = 'Base64 inválido'; } }
+          else if (op === 'hex') { lbl.textContent = 'Hex'; out.textContent = Array.from(new TextEncoder().encode(v)).map(b => b.toString(16).padStart(2,'0')).join(' '); }
+          else { lbl.textContent = 'SHA-256'; if (window.crypto && crypto.subtle) { const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)); out.textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join(''); } else out.textContent = 'Requiere HTTPS/localhost.'; }
+        };
+        document.querySelectorAll('.cop-btn').forEach(b => b.onclick = () => runOp(b.dataset.cop));
+        document.getElementById('crypto-copy').onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('crypto-out').textContent).catch(() => {}); showToast('Copiado'); };
+        runOp('sha');
+      } else if (toolsSub === 'headers') {
+        document.getElementById('hdr-weak').onclick = () => { window.__hdrVal = 'Server: Apache/2.4.41\nX-Powered-By: PHP/7.4'; renderTools(); };
+        document.getElementById('hdr-strong').onclick = () => { window.__hdrVal = 'Strict-Transport-Security: max-age=31536000\nContent-Security-Policy: default-src \'self\'\nX-Content-Type-Options: nosniff\nX-Frame-Options: DENY\nReferrer-Policy: strict-origin-when-cross-origin'; renderTools(); };
+        document.getElementById('hdr-in').oninput = e => { window.__hdrVal = e.target.value; renderTools(); };
+      } else {
+        document.getElementById('port-search').oninput = e => { portSearch = e.target.value; renderTools(); const i = document.getElementById('port-search'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } };
+      }
+    }
+
+    // =========================================================================
+    // TAB 4: FLASHCARDS (32 cards)
+    // =========================================================================
+    function renderCards() {
+      const main = document.getElementById('app-main');
+      const pool = cardFilter === 'all' ? FLASHCARDS : FLASHCARDS.filter(c => c.phase === cardFilter);
+      if (cardIdx >= pool.length) cardIdx = 0;
+      const card = pool[cardIdx];
+      const isMastered = state.cardsMastered.includes(card.id);
+      const ph = PHASE_MAP[card.phase];
+
+      main.innerHTML = `
+        <div class="fade-in space-y-3.5">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Dominadas: <strong class="text-[var(--foreground)]">${state.cardsMastered.length}/${FLASHCARDS.length}</strong></span>
+            <span>${cardIdx + 1} / ${pool.length}</span>
+          </div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${PHASES.map(p => `
+              <button data-cf="${p.id}" class="cf-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border ${
+                cardFilter === p.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'
+              }">${p.short}</button>
+            `).join('')}
+          </div>
+          <div class="flip-perspective">
+            <div id="flash-card" class="flip-inner ${cardFlipped ? 'is-flipped' : ''}">
+              <div class="flip-face rounded-3xl bg-[var(--card)] border border-[var(--border)] p-6 shadow-sm">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="px-2 py-0.5 rounded-md font-semibold ${ph.tone}">${ph.short}</span>
+                  <span class="text-[var(--muted-foreground)]">${isMastered ? 'Dominada ✓' : 'Pregunta'}</span>
+                </div>
+                <div class="text-lg font-semibold leading-snug text-center py-6">${escapeHtml(card.q)}</div>
+                <div class="text-xs text-center text-[var(--muted-foreground)]">Toca para voltear</div>
+              </div>
+              <div class="flip-face flip-back rounded-3xl bg-[var(--content)] border border-[var(--primary)] p-6 shadow-sm">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="soft-pill-success px-2 py-0.5 rounded-md font-semibold">Respuesta</span>
+                  <span class="text-[var(--muted-foreground)]">${ph.short}</span>
+                </div>
+                <div class="text-base font-medium leading-relaxed text-center py-6">${escapeHtml(card.a)}</div>
+                <div class="text-xs text-center text-[var(--muted-foreground)]">Califica tu memoria abajo</div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="card-hard" class="py-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold text-[var(--warning)]">Repasar luego</button>
+            <button id="card-ok" class="py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold">¡La domino!</button>
+          </div>
+          <div class="flex justify-between">
+            <button id="card-prev" class="text-xs font-semibold text-[var(--muted-foreground)] py-2 px-3">← Anterior</button>
+            <button id="card-next" class="text-xs font-semibold text-[var(--primary)] py-2 px-3">Siguiente →</button>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.cf-chip').forEach(b => b.onclick = () => { cardFilter = b.dataset.cf; cardIdx = 0; cardFlipped = false; renderCards(); });
+      document.getElementById('flash-card').onclick = () => { cardFlipped = !cardFlipped; document.getElementById('flash-card').classList.toggle('is-flipped', cardFlipped); };
+      document.getElementById('card-hard').onclick = () => { cardFlipped = false; cardIdx = (cardIdx + 1) % pool.length; showToast('Queda para repaso'); renderCards(); };
+      document.getElementById('card-ok').onclick = () => {
+        state.daily.cards += 1;
+        if (!state.cardsMastered.includes(card.id)) { state.cardsMastered.push(card.id); addXP(15, 'Flashcard dominada'); }
+        else saveState();
+        cardFlipped = false; cardIdx = (cardIdx + 1) % pool.length; renderCards();
+      };
+      document.getElementById('card-prev').onclick = () => { cardFlipped = false; cardIdx = (cardIdx - 1 + pool.length) % pool.length; renderCards(); };
+      document.getElementById('card-next').onclick = () => { cardFlipped = false; cardIdx = (cardIdx + 1) % pool.length; renderCards(); };
+    }
+
+    // =========================================================================
+    // TAB 5: PROFILE + 6-MONTH (24-WEEK) INTERNSHIP CHECKLIST
+    // =========================================================================
+    function renderProfile() {
+      const main = document.getElementById('app-main');
+      const pStats = ['m1','m2','m3','m4','m5','m6'].map(id => {
+        const mods = MODULES.filter(m => m.phase === id);
+        const done = mods.filter(m => state.completed.includes(m.id)).length;
+        return { label: PHASE_MAP[id].label, done, total: mods.length, pct: Math.round((done / mods.length) * 100) };
+      });
+
+      main.innerHTML = `
+        <div class="fade-in space-y-3.5">
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-2xl font-bold shrink-0">${getRank(state.xp).slice(0,1)}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-base font-bold">${getRank(state.xp)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${state.xp} XP · Racha ${state.streak} día(s) · ${state.weeksDone.length}/24 semanas</div>
+            </div>
+          </section>
+
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <h2 class="text-sm font-semibold">Progreso por mes</h2>
+            ${pStats.map(t => `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs"><span class="font-medium truncate">${t.label}</span><span class="text-[var(--muted-foreground)] tabular-nums shrink-0">${t.done}/${t.total}</span></div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${t.pct}%;background:var(--primary);"></div></div>
+              </div>
+            `).join('')}
+          </section>
+
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold">Checklist de 24 semanas (Prácticas)</h2>
+              <span class="text-xs font-semibold text-[var(--primary)] tabular-nums">${state.weeksDone.length}/24</span>
+            </div>
+            <div class="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+              ${WEEKS.map(wk => {
+                const done = state.weeksDone.includes(wk.w);
+                return `
+                  <button data-wk="${wk.w}" class="wk-btn w-full text-left flex items-start gap-2.5 p-2 rounded-xl border border-[var(--border)] ${done ? 'soft-pill-success' : 'bg-[var(--content)]'} text-xs">
+                    <span class="font-bold shrink-0">${done ? '✓' : '○'}</span>
+                    <span class="leading-snug"><strong>S${wk.w} (${wk.m}):</strong> ${escapeHtml(wk.txt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+            <h2 class="text-sm font-semibold">Insignias (${BADGES.filter(b => b.check(state)).length}/${BADGES.length})</h2>
+            <div class="grid grid-cols-2 gap-2">
+              ${BADGES.map(b => {
+                const ok = b.check(state);
+                return `<div class="rounded-xl p-2.5 border border-[var(--border)] ${ok ? 'soft-pill-success' : 'bg-[var(--content)] opacity-65'}"><div class="text-lg">${b.icon}</div><div class="text-xs font-semibold text-[var(--foreground)]">${b.name}</div><div class="text-xs text-[var(--muted-foreground)]">${b.desc}</div></div>`;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="grid grid-cols-3 gap-2">
+            <button id="export-btn" class="py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold">Exportar</button>
+            <label class="py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-center cursor-pointer">
+              Importar<input id="import-in" type="file" accept="application/json" class="hidden" />
+            </label>
+            <button id="reset-btn" class="py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold text-[var(--error)]">Reiniciar</button>
+          </section>
+        </div>
+      `;
+
+      document.querySelectorAll('.wk-btn').forEach(b => b.onclick = () => {
+        const w = Number(b.dataset.wk);
+        if (state.weeksDone.includes(w)) state.weeksDone = state.weeksDone.filter(x => x !== w);
+        else { state.weeksDone.push(w); addXP(25, `Semana ${w} lista`); }
+        saveState(); renderProfile();
+      });
+      document.getElementById('export-btn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u; a.download = 'ciberruta-pro-progreso.json'; a.click(); URL.revokeObjectURL(u);
+        showToast('Progreso exportado');
+      };
+      document.getElementById('import-in').onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(r.result)); saveState(); showToast('Progreso importado'); renderProfile(); }
+          catch (err) { showToast('Archivo inválido'); }
+        };
+        r.readAsText(f);
+      };
+      document.getElementById('reset-btn').onclick = () => {
+        if (!window.__cfmR) { window.__cfmR = true; showToast('Toca otra vez para reiniciar'); setTimeout(() => { window.__cfmR = false; }, 3500); return; }
+        window.__cfmR = false; state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState(); showToast('Progreso reiniciado'); renderProfile();
+      };
+    }
+
+    function renderCurrentTab() {
+      updateHeader();
+      if (activeTab === 'roadmap') renderRoadmap();
+      else if (activeTab === 'labs') renderLabs();
+      else if (activeTab === 'tools') renderTools();
+      else if (activeTab === 'cards') renderCards();
+      else renderProfile();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => { activeTab = btn.dataset.tab; renderCurrentTab(); window.scrollTo({ top: 0, behavior: 'instant' }); };
+    });
+
+    renderCurrentTab();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
